@@ -30,10 +30,30 @@ model User {
 }
 
 model Category {
-  id        Int      @id @default(autoincrement())
-  name      String   @unique
-  slug      String   @unique
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  slug      String    @unique
   image     String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  description String?
+  price       Int
+  oldPrice    Int?
+  stock       Int      @default(0)
+  sold        Int      @default(0)
+  rating      Float    @default(5.0)
+  image       String?
+  badge       String?
+  isActive    Boolean  @default(true)
+  categoryId  Int
+  category    Category @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
