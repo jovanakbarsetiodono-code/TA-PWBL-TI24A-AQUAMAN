@@ -26,6 +26,7 @@ model User {
   address   String?
   role      Role       @default(USER)
   cartItems CartItem[]
+  orders    Order[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
 }
@@ -54,10 +55,11 @@ model Product {
   badge       String?
   isActive    Boolean  @default(true)
   categoryId  Int
-  category    Category   @relation(fields: [categoryId], references: [id])
+  category    Category    @relation(fields: [categoryId], references: [id])
   cartItems   CartItem[]
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 }
 
 model CartItem {
@@ -71,4 +73,42 @@ model CartItem {
   updatedAt DateTime @updatedAt
 
   @@unique([userId, productId])
+}
+
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  orderNumber     String      @unique
+  userId          Int
+  status          OrderStatus @default(PENDING)
+  totalAmount     Int
+  shippingAddress String
+  paymentMethod   String?
+  notes           String?
+  user            User        @relation(fields: [userId], references: [id])
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  productId   Int
+  productName String
+  price       Int
+  quantity    Int
+  subtotal    Int
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product  @relation(fields: [productId], references: [id])
+  createdAt   DateTime @default(now())
 }
