@@ -22,6 +22,9 @@ export default function Navbar() {
             />
           </Link>
         </div>
+
+        <div className="flex items-center gap-7 overflow-x-auto whitespace-nowrap border-t mt-4 pt-3 pb-1">
+        </div>
       </div>
     </nav>
   );
