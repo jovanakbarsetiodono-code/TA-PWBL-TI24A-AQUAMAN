@@ -12,6 +12,7 @@ export default function Navbar() {
     { name: "Rekomendasi", href: "/rekomendasi" },
     { name: "Catpedia", href: "/catpedia" },
     { name: "Cat Care", href: "/cat-care" },
+    { name: "My Cat", href: "/my-cat" },
   ];
 
   return (
