@@ -10,6 +10,7 @@ export default function Navbar() {
     { name: "Beranda", href: "/" },
     { name: "Katalog", href: "/katalog" },
     { name: "Rekomendasi", href: "/rekomendasi" },
+    { name: "Catpedia", href: "/catpedia" },
   ];
 
   return (
