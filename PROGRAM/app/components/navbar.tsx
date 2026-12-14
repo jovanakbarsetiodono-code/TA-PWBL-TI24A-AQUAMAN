@@ -24,6 +24,15 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-7 overflow-x-auto whitespace-nowrap border-t mt-4 pt-3 pb-1">
+          {menuItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="font-semibold text-sm text-gray-600 hover:text-orange-500 transition"
+            >
+              {item.name}
+            </Link>
+          ))}
         </div>
       </div>
     </nav>
