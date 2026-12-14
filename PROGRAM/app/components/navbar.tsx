@@ -8,6 +8,7 @@ export default function Navbar() {
 
   const menuItems = [
     { name: "Beranda", href: "/" },
+    { name: "Katalog", href: "/katalog" },
   ];
 
   return (
