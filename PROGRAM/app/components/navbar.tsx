@@ -41,7 +41,7 @@ export default function Navbar() {
 
           <form
             onSubmit={handleSearch}
-            className="hidden md:flex flex-1 max-w-xl mx-4 items-center bg-white border border-gray-300 rounded-full overflow-hidden focus-within:ring-2 focus-within:ring-orange-500"
+            className="hidden md:flex flex-1 max-w-xl mx-4 items-center bg-white border border-black rounded-full overflow-hidden focus-within:ring-2 focus-within:ring-orange-500"
           >
             <input
               type="text"
@@ -53,16 +53,16 @@ export default function Navbar() {
             <Button
               type="submit"
               aria-label="Cari"
-              className="bg-orange-600 hover:bg-orange-700 text-white rounded-none rounded-r-full px-4 h-9 shrink-0"
+              className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-4 h-9 shrink-0"
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-4 h-4 stroke-[2.25]" />
             </Button>
           </form>
         </div>
 
         <form
           onSubmit={handleSearch}
-          className="flex md:hidden items-center mt-3 bg-white border border-gray-300 rounded-full overflow-hidden focus-within:ring-2 focus-within:ring-orange-500"
+          className="flex md:hidden items-center mt-3 bg-white border border-black rounded-full overflow-hidden focus-within:ring-2 focus-within:ring-orange-500"
         >
           <input
             type="text"
@@ -74,9 +74,9 @@ export default function Navbar() {
           <Button
             type="submit"
             aria-label="Cari"
-            className="bg-orange-600 hover:bg-orange-700 text-white rounded-none rounded-r-full px-4 h-9 shrink-0"
+            className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-4 h-9 shrink-0"
           >
-            <Search className="w-4 h-4" />
+            <Search className="w-4 h-4 stroke-[2.25]" />
           </Button>
         </form>
 
