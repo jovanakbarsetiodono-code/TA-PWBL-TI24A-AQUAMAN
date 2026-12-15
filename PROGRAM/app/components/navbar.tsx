@@ -48,14 +48,14 @@ export default function Navbar() {
               placeholder="Cari kebutuhan kucing..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-5 py-2 text-sm text-black bg-transparent focus:outline-none"
+              className="w-full px-5 py-2.5 text-sm text-black bg-transparent focus:outline-none"
             />
             <Button
               type="submit"
               aria-label="Cari"
-              className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-4 h-9 shrink-0"
+              className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-8 h-11 shrink-0"
             >
-              <Search className="w-4 h-4 stroke-[2.25]" />
+              <Search className="w-5 h-5 stroke-[2.25]" />
             </Button>
           </form>
 
@@ -92,7 +92,7 @@ export default function Navbar() {
           <Button
             type="submit"
             aria-label="Cari"
-            className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-4 h-9 shrink-0"
+            className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-4 h-10 shrink-0"
           >
             <Search className="w-4 h-4 stroke-[2.25]" />
           </Button>
