@@ -67,6 +67,14 @@ export default function Navbar() {
             >
               <ShoppingCart className="w-6 h-6" />
             </Link>
+
+            <Button
+              type="button"
+              onClick={() => router.push("/login")}
+              className="bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-4 sm:px-5 h-9 text-sm transition shrink-0"
+            >
+              Login
+            </Button>
           </div>
         </div>
 
