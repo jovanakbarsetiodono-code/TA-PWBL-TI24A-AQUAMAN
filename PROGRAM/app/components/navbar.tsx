@@ -41,19 +41,19 @@ export default function Navbar() {
 
           <form
             onSubmit={handleSearch}
-            className="hidden md:flex flex-1 max-w-xl mx-4 items-center gap-2"
+            className="hidden md:flex flex-1 max-w-xl mx-4 items-center bg-white border border-gray-300 rounded-full overflow-hidden focus-within:ring-2 focus-within:ring-orange-500"
           >
             <input
               type="text"
-              placeholder="Cari produk makanan, pasir, atau mainan kucing..."
+              placeholder="Cari kebutuhan kucing..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-2 text-sm text-black bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-5 py-2 text-sm text-black bg-transparent focus:outline-none"
             />
             <Button
               type="submit"
               aria-label="Cari"
-              className="bg-orange-600 hover:bg-orange-700 text-white rounded-lg shrink-0"
+              className="bg-orange-600 hover:bg-orange-700 text-white rounded-none rounded-r-full px-4 h-9 shrink-0"
             >
               <Search className="w-4 h-4" />
             </Button>
@@ -62,19 +62,19 @@ export default function Navbar() {
 
         <form
           onSubmit={handleSearch}
-          className="flex md:hidden items-center gap-2 mt-3"
+          className="flex md:hidden items-center mt-3 bg-white border border-gray-300 rounded-full overflow-hidden focus-within:ring-2 focus-within:ring-orange-500"
         >
           <input
             type="text"
             placeholder="Cari kebutuhan kucing..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-2 text-sm text-black bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full px-4 py-2 text-sm text-black bg-transparent focus:outline-none"
           />
           <Button
             type="submit"
             aria-label="Cari"
-            className="bg-orange-600 hover:bg-orange-700 text-white rounded-lg shrink-0"
+            className="bg-orange-600 hover:bg-orange-700 text-white rounded-none rounded-r-full px-4 h-9 shrink-0"
           >
             <Search className="w-4 h-4" />
           </Button>
