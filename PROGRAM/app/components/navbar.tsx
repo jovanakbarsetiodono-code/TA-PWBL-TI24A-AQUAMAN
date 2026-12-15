@@ -52,9 +52,10 @@ export default function Navbar() {
             />
             <Button
               type="submit"
-              className="bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg shrink-0"
+              aria-label="Cari"
+              className="bg-orange-600 hover:bg-orange-700 text-white rounded-lg shrink-0"
             >
-              Cari
+              <Search className="w-4 h-4" />
             </Button>
           </form>
         </div>
@@ -72,9 +73,10 @@ export default function Navbar() {
           />
           <Button
             type="submit"
-            className="bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg shrink-0"
+            aria-label="Cari"
+            className="bg-orange-600 hover:bg-orange-700 text-white rounded-lg shrink-0"
           >
-            Cari
+            <Search className="w-4 h-4" />
           </Button>
         </form>
 
