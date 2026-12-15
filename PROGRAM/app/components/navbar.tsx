@@ -57,6 +57,11 @@ export default function Navbar() {
           </form>
         </div>
 
+        <form
+          onSubmit={handleSearch}
+          className="flex md:hidden items-center gap-2 mt-3"
+        ></form>
+
         <div className="flex items-center gap-7 overflow-x-auto whitespace-nowrap border-t mt-4 pt-3 pb-1">
           {menuItems.map((item) => {
             const isActive = pathname === item.href;
