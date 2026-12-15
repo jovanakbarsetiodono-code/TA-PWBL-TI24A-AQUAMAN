@@ -60,7 +60,15 @@ export default function Navbar() {
         <form
           onSubmit={handleSearch}
           className="flex md:hidden items-center gap-2 mt-3"
-        ></form>
+        >
+          <input
+            type="text"
+            placeholder="Cari kebutuhan kucing..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full px-4 py-2 text-sm text-black bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+        </form>
 
         <div className="flex items-center gap-7 overflow-x-auto whitespace-nowrap border-t mt-4 pt-3 pb-1">
           {menuItems.map((item) => {
