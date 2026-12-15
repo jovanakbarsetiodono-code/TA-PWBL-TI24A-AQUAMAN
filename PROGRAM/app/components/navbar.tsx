@@ -18,6 +18,13 @@ export default function Navbar() {
     { name: "My Cat", href: "/my-cat" },
   ];
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return;
+    router.push(`/katalog?search=${encodeURIComponent(trimmed)}`);
+  };
+
   return (
     <nav className="bg-white border-b sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
