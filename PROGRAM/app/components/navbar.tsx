@@ -48,7 +48,7 @@ export default function Navbar() {
               placeholder="Cari kebutuhan kucing..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-5 py-2.5 text-sm text-black bg-transparent focus:outline-none"
+              className="w-full px-5 py-2.5 text-sm font-semibold placeholder:font-semibold text-black bg-transparent focus:outline-none"
             />
             <Button
               type="submit"
@@ -87,7 +87,7 @@ export default function Navbar() {
             placeholder="Cari kebutuhan kucing..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-2 text-sm text-black bg-transparent focus:outline-none"
+            className="w-full px-4 py-2 text-sm font-semibold placeholder:font-semibold text-black bg-transparent focus:outline-none"
           />
           <Button
             type="submit"
