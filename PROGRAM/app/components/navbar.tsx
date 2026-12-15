@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
 
   const menuItems = [
     { name: "Beranda", href: "/" },
