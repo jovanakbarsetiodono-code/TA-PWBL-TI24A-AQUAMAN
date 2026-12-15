@@ -36,6 +36,11 @@ export default function Navbar() {
               className="w-24 sm:w-50 h-42 object-contain"
             />
           </Link>
+
+          <form
+            onSubmit={handleSearch}
+            className="hidden md:flex flex-1 max-w-xl mx-4 items-center gap-2"
+          ></form>
         </div>
 
         <div className="flex items-center gap-7 overflow-x-auto whitespace-nowrap border-t mt-4 pt-3 pb-1">
