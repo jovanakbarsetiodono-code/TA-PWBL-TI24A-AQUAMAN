@@ -58,6 +58,16 @@ export default function Navbar() {
               <Search className="w-4 h-4 stroke-[2.25]" />
             </Button>
           </form>
+
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <Link
+              href="/keranjang"
+              aria-label="Keranjang Belanja"
+              className="p-2 text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-full transition"
+            >
+              <ShoppingCart className="w-6 h-6" />
+            </Link>
+          </div>
         </div>
 
         <form
