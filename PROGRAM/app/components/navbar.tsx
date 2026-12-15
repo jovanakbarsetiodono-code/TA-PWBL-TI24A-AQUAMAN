@@ -80,7 +80,7 @@ export default function Navbar() {
           </Button>
         </form>
 
-        <div className="flex items-center gap-7 overflow-x-auto whitespace-nowrap border-t mt-4 pt-3 pb-1">
+        <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto whitespace-nowrap border-t mt-4 pt-3 pb-1">
           {menuItems.map((item) => {
             const isActive = pathname === item.href;
 
@@ -88,7 +88,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`font-semibold text-sm transition ${
+                className={`font-semibold text-sm sm:text-base transition ${
                   isActive
                     ? "text-orange-600 font-bold"
                     : "text-gray-600 hover:text-orange-500"
