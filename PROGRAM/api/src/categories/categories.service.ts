@@ -26,12 +26,23 @@ export class CategoriesService {
         _count: {
           select: { products: true },
         },
+        products: {
+          where: { isActive: true },
+          orderBy: { id: 'asc' },
+          select: {
+            id: true,
+            name: true,
+            price: true,
+            stock: true,
+            image: true,
+          },
+        },
       },
     });
 
     return {
       message: 'Daftar kategori berhasil diambil',
-      total: data.length,
+      totalCategories: data.length,
       data,
     };
   }
