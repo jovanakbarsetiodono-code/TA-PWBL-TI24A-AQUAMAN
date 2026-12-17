@@ -30,8 +30,10 @@ async function main() {
     categoryMap.set(cat.slug, saved.id);
   }
 
+  // Format ID Produk (5 karakter): 2 huruf inisial produk + 2 angka identitas + 1 huruf merek/jenis
   const productsData = [
     {
+      id: 'MK01W',
       name: 'Whiskas Tuna Adult 1.2kg',
       slug: 'whiskas-tuna-adult-1-2kg',
       description: 'Makanan kering kucing dewasa rasa tuna dengan nutrisi seimbang.',
@@ -45,6 +47,7 @@ async function main() {
       categorySlug: 'makanan',
     },
     {
+      id: 'MK02R',
       name: 'Royal Canin Kitten 2kg',
       slug: 'royal-canin-kitten-2kg',
       description: 'Nutrisi khusus untuk pertumbuhan anak kucing usia 4-12 bulan.',
@@ -58,6 +61,7 @@ async function main() {
       categorySlug: 'makanan',
     },
     {
+      id: 'VT01N',
       name: 'Vitamin Kucing Nutri Plus',
       slug: 'vitamin-kucing-nutri-plus',
       description: 'Suplemen energi dan penambah nafsu makan untuk kucing.',
@@ -71,6 +75,7 @@ async function main() {
       categorySlug: 'vitamin',
     },
     {
+      id: 'PS01T',
       name: 'Pasir Tofu Natural 7L',
       slug: 'pasir-tofu-natural-7l',
       description: 'Pasir kucing berbahan tofu alami, cepat menggumpal dan minim debu.',
@@ -84,6 +89,7 @@ async function main() {
       categorySlug: 'pasir',
     },
     {
+      id: 'OB01B',
       name: 'Obat Cacing Kucing Broad Spectrum',
       slug: 'obat-cacing-kucing-broad-spectrum',
       description: 'Membantu mengatasi cacing pita dan cacing gelang pada kucing.',
@@ -97,6 +103,7 @@ async function main() {
       categorySlug: 'obat',
     },
     {
+      id: 'AK01K',
       name: 'Tempat Tidur Kucing Empuk',
       slug: 'tempat-tidur-kucing-empuk',
       description: 'Kasur kucing berbahan lembut dan mudah dicuci.',
@@ -116,9 +123,10 @@ async function main() {
     if (!categoryId) continue;
 
     await prisma.product.upsert({
-      where: { slug: prod.slug },
+      where: { id: prod.id },
       update: {
         name: prod.name,
+        slug: prod.slug,
         description: prod.description,
         price: prod.price,
         oldPrice: prod.oldPrice,
@@ -130,6 +138,7 @@ async function main() {
         categoryId,
       },
       create: {
+        id: prod.id,
         name: prod.name,
         slug: prod.slug,
         description: prod.description,
