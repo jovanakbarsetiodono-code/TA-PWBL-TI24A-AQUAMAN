@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# NestJS API
+PROGRAM/api/node_modules/
+PROGRAM/api/dist/
+PROGRAM/api/.env
+PROGRAM/api/.env.*
+!PROGRAM/api/.env.example
+PROGRAM/api/src/generated/

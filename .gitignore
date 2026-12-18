@@ -1,0 +1,7 @@
+
+/PROGRAM/api/node_modules/
+/PROGRAM/api/dist/
+/PROGRAM/api/.env
+/PROGRAM/api/.env.*
+!/PROGRAM/api/.env.example
+/PROGRAM/api/src/generated/
