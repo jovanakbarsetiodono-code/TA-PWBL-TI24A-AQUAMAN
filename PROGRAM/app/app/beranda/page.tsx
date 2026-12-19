@@ -66,6 +66,16 @@ const produkRekomendasi = [
     badge: "Favorit",
     gambar: "/image/makanan/meo-wet-food-tuna-kitten.jpg",
   },
+  {
+    id: "whiskas-tuna",
+    nama: "Whiskas Tuna Adult 1.2kg",
+    harga: "Rp85.000",
+    rating: "4.9",
+    stok: "Stok tersedia",
+    terjual: "1,2 rb",
+    badge: "Terlaris",
+    gambar: "/image/makanan/whiskas-tuna-adult.jpg",
+  },
 ];
 
 export default function BerandaPage() {
