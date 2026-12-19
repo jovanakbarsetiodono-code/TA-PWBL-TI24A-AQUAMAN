@@ -34,6 +34,14 @@ const kategoriProduk = [
     paddingWadah: "p-0",
     skalaGambar: "scale-100 group-hover:scale-[1.03]",
   },
+  {
+    nama: "Obat",
+    slug: "obat",
+    gambar: "/image/obat/obat-tetes-mata.jpg",
+    modeGambar: "object-cover object-top",
+    paddingWadah: "p-0",
+    skalaGambar: "scale-100 group-hover:scale-[1.03]",
+  },
 ];
 
 export default function BerandaPage() {
