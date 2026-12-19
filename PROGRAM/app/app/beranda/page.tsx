@@ -111,6 +111,32 @@ export default function BerandaPage() {
           ))}
         </div>
       </section>
+
+      {/* Produk Rekomendasi */}
+      <section
+        id="rekomendasi"
+        className="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8"
+      >
+        <div className="flex items-start justify-between gap-2 mb-3.5 sm:mb-5">
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-[22px] font-bold tracking-tight text-gray-900 leading-tight">
+              Produk Rekomendasi
+            </h2>
+            <p className="text-xs sm:text-[13px] text-gray-500 mt-1 leading-snug max-w-full">
+              Produk pilihan dari berbagai kebutuhan kucingmu
+            </p>
+          </div>
+          <Link href="/katalog" className="shrink-0">
+            <Button
+              type="button"
+              variant="ghost"
+              className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-[13px] sm:text-[15px] font-semibold px-2.5 sm:px-3 whitespace-nowrap"
+            >
+              Lihat Semua →
+            </Button>
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
