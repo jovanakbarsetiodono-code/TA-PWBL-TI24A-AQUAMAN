@@ -17,6 +17,13 @@ const kategoriProduk = [
     modeGambar: "object-cover object-center",
     paddingWadah: "p-0",
   },
+  {
+    nama: "Vitamin",
+    slug: "vitamin",
+    gambar: "/vitamin-kucing.png",
+    modeGambar: "object-contain object-center",
+    paddingWadah: "px-2 py-1",
+  },
 ];
 
 export default function BerandaPage() {
