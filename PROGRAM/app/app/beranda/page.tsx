@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   },
 };
 
+const kategoriProduk: {
+  nama: string;
+  slug: string;
+  gambar: string;
+  modeGambar: string;
+  paddingWadah: string;
+}[] = [];
 
 export default function BerandaPage() {
   return (
@@ -20,30 +27,53 @@ export default function BerandaPage() {
         <img
           src="/banner.catcare.png"
           alt="Banner CATCARE"
-          className="w-full h-[190px] sm:h-auto object-cover object-center sm:object-center"
+          className="w-full h-[190px] sm:h-auto object-cover object-center"
         />
       </section>
 
       {/* Kategori Produk */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <div className="flex items-start justify-between mb-4 sm:mb-6">
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
+        <div className="flex items-start justify-between gap-2 mb-3.5 sm:mb-5">
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900">
               Kategori Produk
             </h2>
-            <p className="text-sm text-gray-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
               Pilih kebutuhan kucingmu
             </p>
           </div>
-          <Link href="/katalog">
+          <Link href="/katalog" className="shrink-0">
             <Button
               type="button"
               variant="ghost"
-              className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-sm font-semibold px-3"
+              className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-xs sm:text-sm font-semibold px-2 sm:px-3 whitespace-nowrap"
             >
               Lihat Semua
             </Button>
           </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4">
+          {kategoriProduk.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/katalog?kategori=${item.slug}`}
+              className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300"
+            >
+              <div
+                className={`flex h-28 sm:h-36 lg:h-40 w-full items-center justify-center overflow-hidden bg-white ${item.paddingWadah}`}
+              >
+                <img
+                  src={item.gambar}
+                  alt={item.nama}
+                  className={`h-full w-full ${item.modeGambar} transition-transform duration-300 group-hover:scale-[1.03]`}
+                />
+              </div>
+              <div className="border-t border-gray-100 px-2.5 py-2 sm:px-3 sm:py-3 text-center text-xs sm:text-sm font-semibold text-gray-800 transition-colors group-hover:text-orange-600">
+                {item.nama}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
     </main>
