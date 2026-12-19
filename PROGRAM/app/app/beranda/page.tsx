@@ -16,6 +16,7 @@ const kategoriProduk = [
     gambar: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119",
     modeGambar: "object-cover object-center",
     paddingWadah: "p-0",
+    skalaGambar: "scale-100 group-hover:scale-[1.03]",
   },
   {
     nama: "Vitamin",
@@ -23,12 +24,21 @@ const kategoriProduk = [
     gambar: "/vitamin-kucing.png",
     modeGambar: "object-contain object-center",
     paddingWadah: "px-2 py-1",
+    skalaGambar: "scale-100 group-hover:scale-[1.03]",
+  },
+  {
+    nama: "Pasir",
+    slug: "pasir",
+    gambar: "/pasir-kucing.png",
+    modeGambar: "object-cover object-center",
+    paddingWadah: "p-0",
+    skalaGambar: "scale-100 group-hover:scale-[1.03]",
   },
 ];
 
 export default function BerandaPage() {
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-gray-100/80">
       <Navbar />
 
       {/* area banner utama */}
@@ -67,7 +77,7 @@ export default function BerandaPage() {
             <Link
               key={item.slug}
               href={`/katalog?kategori=${item.slug}`}
-              className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300"
+              className="group flex flex-col overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md"
             >
               <div
                 className={`flex h-28 sm:h-36 lg:h-40 w-full items-center justify-center overflow-hidden bg-white ${item.paddingWadah}`}
@@ -75,7 +85,7 @@ export default function BerandaPage() {
                 <img
                   src={item.gambar}
                   alt={item.nama}
-                  className={`h-full w-full ${item.modeGambar} transition-transform duration-300 group-hover:scale-[1.03]`}
+                  className={`h-full w-full ${item.modeGambar} ${item.skalaGambar} transition-transform duration-300`}
                 />
               </div>
               <div className="border-t border-gray-100 px-2.5 py-2 sm:px-3 sm:py-3 text-center text-xs sm:text-sm font-semibold text-gray-800 transition-colors group-hover:text-orange-600">
