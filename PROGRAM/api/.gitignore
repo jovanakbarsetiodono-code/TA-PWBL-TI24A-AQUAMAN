@@ -1,19 +1,19 @@
-# Logs
-logs
-*.log
-npm-debug.log*
+# Dependencies
+node_modules/
 
-# OS
-.DS_Store
-Thumbs.db
+# Build
+dist/
 
-# IDE / Editors
-.vscode/*
-!.vscode/extensions.json
-.idea
-*.swp
-*.swo
+# Environment variables
+.env
+.env.*
+!.env.example
 
-# Coverage
-/coverage
+# Generated Prisma Client
+/src/generated/
+
+# TypeScript
 *.tsbuildinfo
+
+# Logs
+npm-debug.log*
