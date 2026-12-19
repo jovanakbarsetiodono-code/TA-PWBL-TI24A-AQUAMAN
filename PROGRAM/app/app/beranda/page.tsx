@@ -9,13 +9,15 @@ export const metadata: Metadata = {
   },
 };
 
-const kategoriProduk: {
-  nama: string;
-  slug: string;
-  gambar: string;
-  modeGambar: string;
-  paddingWadah: string;
-}[] = [];
+const kategoriProduk = [
+  {
+    nama: "Makanan",
+    slug: "makanan",
+    gambar: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119",
+    modeGambar: "object-cover object-center",
+    paddingWadah: "p-0",
+  },
+];
 
 export default function BerandaPage() {
   return (
