@@ -42,6 +42,14 @@ const kategoriProduk = [
     paddingWadah: "p-0",
     skalaGambar: "scale-100 group-hover:scale-[1.03]",
   },
+  {
+    nama: "Aksesoris",
+    slug: "aksesoris",
+    gambar: "/image/aksesori/kalung-kucing.webp",
+    modeGambar: "object-cover object-top",
+    paddingWadah: "p-0",
+    skalaGambar: "scale-100 group-hover:scale-[1.03]",
+  },
 ];
 
 export default function BerandaPage() {
