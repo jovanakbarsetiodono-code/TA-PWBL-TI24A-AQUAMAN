@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -57,6 +57,31 @@ export class ProductsService {
     return {
       message: 'Daftar produk berhasil diambil',
       totalProducts: data.length,
+      data,
+    };
+  }
+
+  async findOne(id: string) {
+    const productId = id.trim().toUpperCase();
+    const data = await this.prisma.product.findUnique({
+      where: { id: productId },
+      include: {
+        category: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+          },
+        },
+      },
+    });
+
+    if (!data) {
+      throw new NotFoundException(`Produk dengan kode ${productId} tidak ditemukan`);
+    }
+
+    return {
+      message: 'Detail produk berhasil diambil',
       data,
     };
   }
