@@ -24,7 +24,11 @@ export default function BerandaPage() {
 
       {/* Kategori Produk */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {/* isi kategori produk bertahap */}
+        <div className="flex items-center justify-between mb-4 sm:mb-6">
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+            Kategori Produk
+          </h2>
+        </div>
       </section>
     </main>
   );
