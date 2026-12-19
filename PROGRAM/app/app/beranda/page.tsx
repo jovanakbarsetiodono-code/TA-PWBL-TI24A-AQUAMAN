@@ -76,6 +76,16 @@ const produkRekomendasi = [
     badge: "Terlaris",
     gambar: "/image/makanan/whiskas-tuna-adult.jpg",
   },
+  {
+    id: "nutri-plus",
+    nama: "Vitamin Kucing Nutri Plus",
+    harga: "Rp45.000",
+    rating: "4.8",
+    stok: "Stok tersedia",
+    terjual: "560",
+    badge: "Pilihan",
+    gambar: "/image/vitamin/nutri-plus.jpg",
+  },
 ];
 
 export default function BerandaPage() {
