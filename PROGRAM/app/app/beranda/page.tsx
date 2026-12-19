@@ -70,10 +70,10 @@ export default function BerandaPage() {
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
         <div className="flex items-start justify-between gap-2 mb-3.5 sm:mb-5">
           <div className="min-w-0">
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900">
+            <h2 className="text-lg sm:text-[22px] font-bold tracking-tight text-gray-900 leading-tight">
               Kategori Produk
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+            <p className="text-xs sm:text-[13px] text-gray-500 mt-1 leading-snug max-w-full">
               Pilih kebutuhan kucingmu
             </p>
           </div>
@@ -81,7 +81,7 @@ export default function BerandaPage() {
             <Button
               type="button"
               variant="ghost"
-              className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-xs sm:text-sm font-semibold px-2 sm:px-3 whitespace-nowrap"
+              className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-[13px] sm:text-[15px] font-semibold px-2.5 sm:px-3 whitespace-nowrap"
             >
               Lihat Semua
             </Button>
@@ -104,7 +104,7 @@ export default function BerandaPage() {
                   className={`h-full w-full ${item.modeGambar} ${item.skalaGambar} transition-transform duration-300`}
                 />
               </div>
-              <div className="border-t border-gray-100 px-2.5 py-2 sm:px-3 sm:py-3 text-center text-xs sm:text-sm font-semibold text-gray-800 transition-colors group-hover:text-orange-600">
+              <div className="border-t border-gray-100 px-2.5 py-2 sm:px-3 sm:py-3 text-center text-[13px] sm:text-[15px] font-semibold text-gray-800 transition-colors group-hover:text-orange-600">
                 {item.nama}
               </div>
             </Link>
