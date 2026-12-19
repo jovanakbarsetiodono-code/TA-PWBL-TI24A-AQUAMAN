@@ -86,6 +86,16 @@ const produkRekomendasi = [
     badge: "Pilihan",
     gambar: "/image/vitamin/nutri-plus.jpg",
   },
+  {
+    id: "minyak-ikan",
+    nama: "Suplemen Minyak Ikan Kucing",
+    harga: "Rp58.000",
+    rating: "4.8",
+    stok: "Stok tersedia",
+    terjual: "320",
+    badge: null,
+    gambar: "/image/vitamin/minyak-ikan-kucing.jpg",
+  },
 ];
 
 export default function BerandaPage() {
