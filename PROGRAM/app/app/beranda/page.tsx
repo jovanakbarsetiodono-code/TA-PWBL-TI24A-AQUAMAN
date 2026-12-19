@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Star } from "lucide-react";
 import Navbar from "../../components/navbar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: {
@@ -49,6 +52,19 @@ const kategoriProduk = [
     modeGambar: "object-cover object-top",
     paddingWadah: "p-0",
     skalaGambar: "scale-100 group-hover:scale-[1.03]",
+  },
+];
+
+const produkRekomendasi = [
+  {
+    id: "meo-wet-food",
+    nama: "Me-O Wet Food Tuna for Kitten 80g",
+    harga: "Rp8.000",
+    rating: "4.8",
+    stok: "Stok tersedia",
+    terjual: "640",
+    badge: "Favorit",
+    gambar: "/image/makanan/meo-wet-food-tuna-kitten.jpg",
   },
 ];
 
@@ -115,14 +131,14 @@ export default function BerandaPage() {
       {/* Produk Rekomendasi */}
       <section
         id="rekomendasi"
-        className="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8"
+        className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8"
       >
-        <div className="flex items-start justify-between gap-2 mb-3.5 sm:mb-5">
-          <div className="min-w-0">
-            <h2 className="text-lg sm:text-[22px] font-bold tracking-tight text-gray-900 leading-tight">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
               Produk Rekomendasi
             </h2>
-            <p className="text-xs sm:text-[13px] text-gray-500 mt-1 leading-snug max-w-full">
+            <p className="text-sm text-gray-500 mt-1">
               Produk pilihan dari berbagai kebutuhan kucingmu
             </p>
           </div>
@@ -130,11 +146,72 @@ export default function BerandaPage() {
             <Button
               type="button"
               variant="ghost"
-              className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-[13px] sm:text-[15px] font-semibold px-2.5 sm:px-3 whitespace-nowrap"
+              className="text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
             >
               Lihat Semua →
             </Button>
           </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+          {produkRekomendasi.map((item) => (
+            <Card
+              key={item.id}
+              className="flex h-full flex-col gap-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-white py-0 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <Link
+                href="/katalog"
+                className="relative block h-40 sm:h-48 lg:h-52 w-full overflow-hidden bg-white"
+              >
+                <img
+                  src={item.gambar}
+                  alt={item.nama}
+                  className="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
+                />
+                {item.badge && (
+                  <Badge className="absolute left-3 top-3 rounded-full bg-orange-500 hover:bg-orange-500 px-3 py-0.5 text-xs font-semibold text-white shadow-sm">
+                    {item.badge}
+                  </Badge>
+                )}
+              </Link>
+
+              <CardContent className="flex flex-1 flex-col p-3.5 sm:p-4 pb-1.5">
+                <Link href="/katalog" className="block">
+                  <h3 className="line-clamp-2 text-sm sm:text-base font-bold text-gray-900 leading-snug hover:text-orange-600 transition-colors min-h-[2.4rem] sm:min-h-[2.75rem]">
+                    {item.nama}
+                  </h3>
+                </Link>
+
+                <p className="mt-2 text-base sm:text-lg font-bold text-orange-500">
+                  {item.harga}
+                </p>
+
+                <div className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
+                  <span className="inline-flex items-center gap-1 font-semibold text-amber-500">
+                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                    {item.rating}
+                  </span>
+                  <span>-</span>
+                  <span className="truncate">{item.terjual} terjual</span>
+                </div>
+
+                <p className="mt-1 text-xs font-medium text-emerald-600">
+                  ✓ {item.stok}
+                </p>
+              </CardContent>
+
+              <CardFooter className="p-3.5 sm:p-4 pt-2 mt-auto">
+                <Link href="/keranjang" className="block w-full">
+                  <Button
+                    type="button"
+                    className="w-full rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold h-10 sm:h-11 text-sm"
+                  >
+                    + Keranjang
+                  </Button>
+                </Link>
+              </CardFooter>
+            </Card>
+          ))}
         </div>
       </section>
     </main>
