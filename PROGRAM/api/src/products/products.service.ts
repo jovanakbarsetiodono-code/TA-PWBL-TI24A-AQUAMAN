@@ -15,8 +15,27 @@ const PRODUCT_ID_REGEX = /^[A-Z]{2}[0-9]{2}[A-Z]$/;
 export interface FindProductsQuery {
   category?: string;
   q?: string;
+  search?: string;
+  sort?: string;
+  limit?: string;
   includeInactive?: string;
 }
+
+const CATEGORY_SLUG_ALIASES: Record<string, string> = {
+  aksesoris: 'aksesori',
+};
+
+const PRODUCT_SORT_OPTIONS: Record<string, Prisma.ProductOrderByWithRelationInput> = {
+  sold: { sold: 'desc' },
+  terlaris: { sold: 'desc' },
+  rating: { rating: 'desc' },
+  price_asc: { price: 'asc' },
+  termurah: { price: 'asc' },
+  price_desc: { price: 'desc' },
+  termahal: { price: 'desc' },
+  newest: { createdAt: 'desc' },
+  terbaru: { createdAt: 'desc' },
+};
 
 @Injectable()
 export class ProductsService {
@@ -35,13 +54,14 @@ export class ProductsService {
       if (Number.isInteger(numericId) && numericId > 0) {
         where.categoryId = numericId;
       } else {
+        const normalizedSlug = categoryFilter.toLowerCase();
         where.category = {
-          slug: categoryFilter.toLowerCase(),
+          slug: CATEGORY_SLUG_ALIASES[normalizedSlug] ?? normalizedSlug,
         };
       }
     }
 
-    const search = query.q?.trim();
+    const search = (query.q ?? query.search)?.trim();
     if (search) {
       where.OR = [
         { id: { contains: search, mode: 'insensitive' } },
@@ -50,9 +70,18 @@ export class ProductsService {
       ];
     }
 
+    const sortKey = query.sort?.trim().toLowerCase() ?? '';
+    const orderBy: Prisma.ProductOrderByWithRelationInput =
+      PRODUCT_SORT_OPTIONS[sortKey] ?? { id: 'asc' };
+
+    const parsedLimit = Number(query.limit);
+    const take =
+      Number.isInteger(parsedLimit) && parsedLimit > 0 ? parsedLimit : undefined;
+
     const data = await this.prisma.product.findMany({
       where,
-      orderBy: { id: 'asc' },
+      orderBy,
+      take,
       include: {
         category: {
           select: {

@@ -20,9 +20,19 @@ export class ProductsController {
   findAll(
     @Query('category') category?: string,
     @Query('q') q?: string,
+    @Query('search') search?: string,
+    @Query('sort') sort?: string,
+    @Query('limit') limit?: string,
     @Query('includeInactive') includeInactive?: string,
   ) {
-    return this.productsService.findAll({ category, q, includeInactive });
+    return this.productsService.findAll({
+      category,
+      q,
+      search,
+      sort,
+      limit,
+      includeInactive,
+    });
   }
 
   @Get(':id')
