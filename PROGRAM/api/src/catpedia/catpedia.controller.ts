@@ -1,5 +1,6 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { CatpediaService } from './catpedia.service';
+import type { CreateCatpediaDto } from './dto/create-catpedia.dto';
 
 @Controller('catpedia')
 export class CatpediaController {
@@ -17,5 +18,10 @@ export class CatpediaController {
   @Get(':idOrSlug')
   findOne(@Param('idOrSlug') idOrSlug: string) {
     return this.catpediaService.findOne(idOrSlug);
+  }
+
+  @Post()
+  create(@Body() body: CreateCatpediaDto) {
+    return this.catpediaService.create(body);
   }
 }
