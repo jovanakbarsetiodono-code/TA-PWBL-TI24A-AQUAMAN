@@ -27,6 +27,7 @@ model User {
   role      Role       @default(USER)
   cartItems CartItem[]
   orders    Order[]
+  myCats    MyCat[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
 }
@@ -111,4 +112,46 @@ model OrderItem {
   order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product     Product  @relation(fields: [productId], references: [id])
   createdAt   DateTime @default(now())
+}
+
+
+model CatpediaArticle {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  breed       String?
+  summary     String
+  content     String
+  image       String?
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CatCareTip {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  topic       String
+  summary     String
+  content     String
+  image       String?
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MyCat {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  name      String
+  breed     String?
+  gender    String?
+  ageMonths Int?
+  weightKg  Float?
+  notes     String?
+  image     String?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

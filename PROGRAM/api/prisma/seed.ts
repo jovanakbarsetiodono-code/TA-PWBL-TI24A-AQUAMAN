@@ -251,7 +251,67 @@ async function main() {
     });
   }
 
-  console.log(`Seed selesai: ${categoriesData.length} kategori, ${productsData.length} produk.`);
+  const catpediaData = [
+    {
+      title: 'Mengenal Kucing Persia: Karakter & Perawatan Bulu',
+      slug: 'mengenal-kucing-persia',
+      breed: 'Persia',
+      summary: 'Kucing ras berbulu panjang yang tenang dan cocok untuk dipelihara di dalam rumah.',
+      content:
+        'Kucing Persia memiliki bulu panjang yang membutuhkan penyisiran rutin setiap hari agar tidak kusut. Pastikan area mata juga dibersihkan secara berkala dan berikan makanan bergizi seimbang.',
+      image: '/image/catpedia/persia.jpg',
+    },
+    {
+      title: 'Kucing Anggora: Aktif, Cerdas, dan Ramah',
+      slug: 'kucing-anggora-aktif-dan-ramah',
+      breed: 'Anggora',
+      summary: 'Ras kucing elegan dengan energi tinggi yang senang bermain bersama pemiliknya.',
+      content:
+        'Kucing Anggora dikenal lincah dan cerdas. Sediakan mainan interaktif atau tiang garukan serta asupan protein yang cukup untuk menjaga vitalitasnya.',
+      image: '/image/catpedia/anggora.jpg',
+    },
+  ];
+
+  for (const article of catpediaData) {
+    await prisma.catpediaArticle.upsert({
+      where: { slug: article.slug },
+      update: article,
+      create: article,
+    });
+  }
+
+  const catCareData = [
+    {
+      title: 'Panduan Lengkap Memilih Makanan Kucing Sesuai Usia',
+      slug: 'panduan-memilih-makanan-kucing',
+      topic: 'Nutrisi',
+      summary: 'Cara membedakan kebutuhan nutrisi anak kucing (kitten) dan kucing dewasa (adult).',
+      content:
+        'Anak kucing membutuhkan kalori dan protein lebih tinggi dibanding kucing dewasa. Kombinasikan dry food dan wet food sesuai anjuran porsi harian serta sediakan air minum bersih setiap saat.',
+      image: '/image/catcare/nutrisi-kucing.jpg',
+    },
+    {
+      title: 'Jadwal Grooming & Pemberian Obat Cacing Rutin',
+      slug: 'jadwal-grooming-dan-obat-cacing',
+      topic: 'Kesehatan',
+      summary: 'Langkah sederhana menjaga kebersihan kulit, bulu, dan pencernaan kucing.',
+      content:
+        'Mandikan kucing dengan shampo khusus setiap 3-4 minggu sekali, bersihkan telinga secara berkala, dan berikan obat cacing rutin setiap 3 bulan sesuai berat badan kucing.',
+      image: '/image/catcare/grooming-kucing.jpg',
+    },
+  ];
+
+  for (const tip of catCareData) {
+    await prisma.catCareTip.upsert({
+      where: { slug: tip.slug },
+      update: tip,
+      create: tip,
+    });
+  }
+
+  console.log(
+    `Seed selesai: ${categoriesData.length} kategori, ${productsData.length} produk, ${catpediaData.length} artikel Catpedia, ${catCareData.length} tips Cat Care.`,
+  );
 }
 
 main()
