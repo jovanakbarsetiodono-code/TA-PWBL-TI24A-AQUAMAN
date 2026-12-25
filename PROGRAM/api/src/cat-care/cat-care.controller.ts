@@ -1,5 +1,6 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { CatCareService } from './cat-care.service';
+import type { CreateCatCareDto } from './dto/create-cat-care.dto';
 
 @Controller('cat-care')
 export class CatCareController {
@@ -17,5 +18,10 @@ export class CatCareController {
   @Get(':idOrSlug')
   findOne(@Param('idOrSlug') idOrSlug: string) {
     return this.catCareService.findOne(idOrSlug);
+  }
+
+  @Post()
+  create(@Body() body: CreateCatCareDto) {
+    return this.catCareService.create(body);
   }
 }
