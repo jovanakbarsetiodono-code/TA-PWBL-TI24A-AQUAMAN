@@ -210,4 +210,21 @@ export class CatCareService {
       data,
     };
   }
+
+  async remove(id: number) {
+    const existing = await this.prisma.catCareTip.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!existing) {
+      throw new NotFoundException(`Panduan Cat Care dengan id ${id} tidak ditemukan`);
+    }
+
+    await this.prisma.catCareTip.delete({ where: { id } });
+
+    return {
+      message: 'Panduan Cat Care berhasil dihapus',
+      data: { id },
+    };
+  }
 }
