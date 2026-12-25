@@ -21,6 +21,11 @@ export class CategoriesController {
     return this.categoriesService.findAll();
   }
 
+  @Get(':idOrSlug')
+  findOne(@Param('idOrSlug') idOrSlug: string) {
+    return this.categoriesService.findOne(idOrSlug);
+  }
+
   @Post()
   create(@Body() body: CreateCategoryDto) {
     return this.categoriesService.create(body);

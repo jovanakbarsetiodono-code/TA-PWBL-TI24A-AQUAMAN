@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { normalizeCategorySlug } from '../common/utils/category-slug';
 import { toSlug } from '../common/utils/slug';
 import type { CreateCategoryDto } from './dto/create-category.dto';
 import type { UpdateCategoryDto } from './dto/update-category.dto';
@@ -37,6 +38,41 @@ export class CategoriesService {
     return {
       message: 'Daftar kategori berhasil diambil',
       totalCategories: data.length,
+      data,
+    };
+  }
+
+  async findOne(idOrSlug: string) {
+    const raw = idOrSlug.trim();
+    const numericId = Number(raw);
+    const isId = Number.isInteger(numericId) && numericId > 0;
+
+    const data = await this.prisma.category.findUnique({
+      where: isId ? { id: numericId } : { slug: normalizeCategorySlug(raw) },
+      include: {
+        _count: {
+          select: { products: true },
+        },
+        products: {
+          where: { isActive: true },
+          orderBy: { id: 'asc' },
+          select: {
+            id: true,
+            name: true,
+            price: true,
+            stock: true,
+            image: true,
+          },
+        },
+      },
+    });
+
+    if (!data) {
+      throw new NotFoundException(`Kategori "${raw}" tidak ditemukan`);
+    }
+
+    return {
+      message: 'Detail kategori berhasil diambil',
       data,
     };
   }

@@ -16,17 +16,26 @@ async function main() {
     { name: 'Vitamin', slug: 'vitamin', image: '/product/vitamin/nutri-plus.jpg' },
     { name: 'Pasir', slug: 'pasir', image: '/product/pasir/pasir-tofu-natural.jpg' },
     { name: 'Obat', slug: 'obat', image: '/product/obat/obat-cacing-kucing.jpg' },
-    { name: 'Aksesori', slug: 'aksesori', image: '/product/aksesori/tempat-tidur-kucing.webp' },
+    { name: 'Aksesoris', slug: 'aksesoris', image: '/product/aksesori/tempat-tidur-kucing.webp' },
   ];
 
   const categoryMap = new Map<string, number>();
 
   for (const cat of categoriesData) {
-    const saved = await prisma.category.upsert({
-      where: { slug: cat.slug },
-      update: { name: cat.name, image: cat.image },
-      create: cat,
+    const legacySlug = cat.slug === 'aksesoris' ? 'aksesori' : cat.slug;
+    const existing = await prisma.category.findFirst({
+      where: {
+        OR: [{ slug: cat.slug }, { slug: legacySlug }],
+      },
     });
+
+    const saved = existing
+      ? await prisma.category.update({
+          where: { id: existing.id },
+          data: { name: cat.name, slug: cat.slug, image: cat.image },
+        })
+      : await prisma.category.create({ data: cat });
+
     categoryMap.set(cat.slug, saved.id);
   }
 
@@ -184,7 +193,7 @@ async function main() {
       rating: 4.9,
       image: '/product/aksesori/tempat-tidur-kucing.webp',
       badge: 'Baru',
-      categorySlug: 'aksesori',
+      categorySlug: 'aksesoris',
     },
     {
       id: 'AK02T',
@@ -198,7 +207,7 @@ async function main() {
       rating: 4.8,
       image: '/product/aksesori/tiang-garukan.webp',
       badge: null,
-      categorySlug: 'aksesori',
+      categorySlug: 'aksesoris',
     },
   ];
 

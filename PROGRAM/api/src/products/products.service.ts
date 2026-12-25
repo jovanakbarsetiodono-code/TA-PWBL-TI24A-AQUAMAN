@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { normalizeCategorySlug } from '../common/utils/category-slug';
 import { toSlug } from '../common/utils/slug';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -20,10 +21,6 @@ export interface FindProductsQuery {
   limit?: string;
   includeInactive?: string;
 }
-
-const CATEGORY_SLUG_ALIASES: Record<string, string> = {
-  aksesoris: 'aksesori',
-};
 
 const PRODUCT_SORT_OPTIONS: Record<string, Prisma.ProductOrderByWithRelationInput> = {
   sold: { sold: 'desc' },
@@ -54,9 +51,8 @@ export class ProductsService {
       if (Number.isInteger(numericId) && numericId > 0) {
         where.categoryId = numericId;
       } else {
-        const normalizedSlug = categoryFilter.toLowerCase();
         where.category = {
-          slug: CATEGORY_SLUG_ALIASES[normalizedSlug] ?? normalizedSlug,
+          slug: normalizeCategorySlug(categoryFilter),
         };
       }
     }
