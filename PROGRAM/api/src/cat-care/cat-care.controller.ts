@@ -1,6 +1,16 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { CatCareService } from './cat-care.service';
 import type { CreateCatCareDto } from './dto/create-cat-care.dto';
+import type { UpdateCatCareDto } from './dto/update-cat-care.dto';
 
 @Controller('cat-care')
 export class CatCareController {
@@ -23,5 +33,13 @@ export class CatCareController {
   @Post()
   create(@Body() body: CreateCatCareDto) {
     return this.catCareService.create(body);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: UpdateCatCareDto,
+  ) {
+    return this.catCareService.update(id, body);
   }
 }
