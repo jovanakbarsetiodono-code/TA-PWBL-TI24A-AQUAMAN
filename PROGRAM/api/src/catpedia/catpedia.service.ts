@@ -8,6 +8,7 @@ import { toSlug } from '../common/utils/slug';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { CreateCatpediaDto } from './dto/create-catpedia.dto';
+import type { UpdateCatpediaDto } from './dto/update-catpedia.dto';
 
 export interface FindCatpediaQuery {
   breed?: string;
@@ -119,6 +120,108 @@ export class CatpediaService {
     return {
       message: 'Artikel Catpedia berhasil ditambahkan',
       data,
+    };
+  }
+
+  async update(id: number, dto: UpdateCatpediaDto) {
+    const existing = await this.prisma.catpediaArticle.findUnique({
+      where: { id },
+    });
+    if (!existing) {
+      throw new NotFoundException(`Artikel Catpedia dengan id ${id} tidak ditemukan`);
+    }
+
+    const updateData: Prisma.CatpediaArticleUpdateInput = {};
+
+    if (dto?.title !== undefined) {
+      const title = typeof dto.title === 'string' ? dto.title.trim() : '';
+      if (!title) {
+        throw new BadRequestException('Judul artikel Catpedia tidak boleh kosong');
+      }
+      updateData.title = title;
+    }
+
+    if (dto?.slug !== undefined) {
+      const slug = typeof dto.slug === 'string' ? toSlug(dto.slug) : '';
+      if (!slug) {
+        throw new BadRequestException('Slug artikel tidak valid');
+      }
+      const duplicate = await this.prisma.catpediaArticle.findFirst({
+        where: { id: { not: id }, slug },
+        select: { id: true },
+      });
+      if (duplicate) {
+        throw new ConflictException('Slug artikel Catpedia sudah digunakan');
+      }
+      updateData.slug = slug;
+    }
+
+    if (dto?.breed !== undefined) {
+      updateData.breed =
+        typeof dto.breed === 'string' && dto.breed.trim()
+          ? dto.breed.trim()
+          : null;
+    }
+
+    if (dto?.summary !== undefined) {
+      const summary = typeof dto.summary === 'string' ? dto.summary.trim() : '';
+      if (!summary) {
+        throw new BadRequestException('Ringkasan artikel tidak boleh kosong');
+      }
+      updateData.summary = summary;
+    }
+
+    if (dto?.content !== undefined) {
+      const content = typeof dto.content === 'string' ? dto.content.trim() : '';
+      if (!content) {
+        throw new BadRequestException('Isi konten artikel tidak boleh kosong');
+      }
+      updateData.content = content;
+    }
+
+    if (dto?.image !== undefined) {
+      updateData.image =
+        typeof dto.image === 'string' && dto.image.trim()
+          ? dto.image.trim()
+          : null;
+    }
+
+    if (dto?.isPublished !== undefined) {
+      if (typeof dto.isPublished !== 'boolean') {
+        throw new BadRequestException('isPublished wajib bernilai boolean');
+      }
+      updateData.isPublished = dto.isPublished;
+    }
+
+    if (Object.keys(updateData).length === 0) {
+      throw new BadRequestException('Tidak ada data yang diperbarui');
+    }
+
+    const data = await this.prisma.catpediaArticle.update({
+      where: { id },
+      data: updateData,
+    });
+
+    return {
+      message: 'Artikel Catpedia berhasil diperbarui',
+      data,
+    };
+  }
+
+  async remove(id: number) {
+    const existing = await this.prisma.catpediaArticle.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!existing) {
+      throw new NotFoundException(`Artikel Catpedia dengan id ${id} tidak ditemukan`);
+    }
+
+    await this.prisma.catpediaArticle.delete({ where: { id } });
+
+    return {
+      message: 'Artikel Catpedia berhasil dihapus',
+      data: { id },
     };
   }
 }

@@ -1,6 +1,17 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { CatpediaService } from './catpedia.service';
 import type { CreateCatpediaDto } from './dto/create-catpedia.dto';
+import type { UpdateCatpediaDto } from './dto/update-catpedia.dto';
 
 @Controller('catpedia')
 export class CatpediaController {
@@ -23,5 +34,18 @@ export class CatpediaController {
   @Post()
   create(@Body() body: CreateCatpediaDto) {
     return this.catpediaService.create(body);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: UpdateCatpediaDto,
+  ) {
+    return this.catpediaService.update(id, body);
+  }
+
+  @Delete(':id')
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.catpediaService.remove(id);
   }
 }
