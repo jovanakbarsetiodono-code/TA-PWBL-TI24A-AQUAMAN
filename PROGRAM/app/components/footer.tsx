@@ -44,6 +44,30 @@ export default function Footer() {
                   Vitamin
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/katalog?kategori=Obat"
+                  className="hover:text-white transition-colors"
+                >
+                  Obat
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/katalog?kategori=Pasir"
+                  className="hover:text-white transition-colors"
+                >
+                  Pasir
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/katalog?kategori=Aksesori"
+                  className="hover:text-white transition-colors"
+                >
+                  Aksesori
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
