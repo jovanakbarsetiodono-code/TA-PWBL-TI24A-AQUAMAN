@@ -110,6 +110,38 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+
+          {/* Bantuan */}
+          <div>
+            <h4 className="font-bold text-sm sm:text-base">Bantuan</h4>
+
+            <ul className="mt-3 space-y-2 text-sm text-gray-400">
+              <li>
+                <Link
+                  href="/bantuan"
+                  className="hover:text-white transition-colors"
+                >
+                  Pusat Bantuan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tentang"
+                  className="hover:text-white transition-colors"
+                >
+                  Tentang Kami
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/kontak"
+                  className="hover:text-white transition-colors"
+                >
+                  Hubungi Kami
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* Copyright */}
