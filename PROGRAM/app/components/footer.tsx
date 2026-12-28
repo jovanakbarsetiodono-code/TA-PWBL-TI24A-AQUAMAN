@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white mt-8">
@@ -14,6 +16,16 @@ export default function Footer() {
               Platform digital untuk kebutuhan dan perawatan kucing
               kesayanganmu.
             </p>
+          </div>
+
+          {/* Belanja */}
+          <div>
+            <Link
+              href="/katalog"
+              className="font-bold text-sm sm:text-base hover:text-orange-400 transition-colors"
+            >
+              Belanja
+            </Link>
           </div>
         </div>
 
