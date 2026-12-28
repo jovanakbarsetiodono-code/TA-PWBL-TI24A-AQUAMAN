@@ -62,10 +62,10 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/katalog?kategori=Aksesori"
+                  href="/katalog?kategori=Aksesoris"
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Aksesori
+                  Aksesoris
                 </Link>
               </li>
             </ul>
