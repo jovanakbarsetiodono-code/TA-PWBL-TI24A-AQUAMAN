@@ -312,6 +312,15 @@ export default function BerandaPage() {
               Produk pilihan yang banyak diminati pecinta kucing.
             </p>
           </div>
+          <Link href="/katalog" className="shrink-0">
+            <Button
+              type="button"
+              variant="ghost"
+              className="text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
+            >
+              Lihat Semua →
+            </Button>
+          </Link>
         </div>
       </section>
     </main>
