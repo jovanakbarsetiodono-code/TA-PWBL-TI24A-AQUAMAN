@@ -74,6 +74,25 @@ export default function Footer() {
           {/* CATCARE */}
           <div>
             <h4 className="font-bold text-sm sm:text-base">CATCARE</h4>
+
+            <ul className="mt-3 space-y-2 text-sm text-gray-400">
+              <li>
+                <Link
+                  href="/rekomendasi"
+                  className="hover:text-white transition-colors"
+                >
+                  Rekomendasi Produk
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/catpedia"
+                  className="hover:text-white transition-colors"
+                >
+                  Catpedia
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
