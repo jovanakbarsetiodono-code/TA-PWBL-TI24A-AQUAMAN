@@ -92,6 +92,22 @@ export default function Footer() {
                   Catpedia
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/cat-care"
+                  className="hover:text-white transition-colors"
+                >
+                  Cat Care
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/my-cat"
+                  className="hover:text-white transition-colors"
+                >
+                  My Cat
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
