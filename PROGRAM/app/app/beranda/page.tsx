@@ -181,6 +181,16 @@ const produkTerlaris = [
   },
 ];
 
+const artikelCatpedia = [
+  {
+    id: "cara-merawat-kucing",
+    kategori: "PERAWATAN",
+    judul: "Cara Merawat Kucing agar Tetap Sehat",
+    ringkasan: "Pelajari kebiasaan sederhana untuk menjaga kesehatan kucing.",
+    href: "/catpedia",
+  },
+];
+
 export default function BerandaPage() {
   return (
     <main className="min-h-screen bg-gray-100/80">
@@ -426,7 +436,8 @@ export default function BerandaPage() {
           ))}
         </div>
       </section>
-            {/* Catpedia */}
+
+      {/* Catpedia */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 pb-12 sm:pb-16">
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -438,7 +449,7 @@ export default function BerandaPage() {
               Tips sederhana untuk menjaga kucing tetap sehat.
             </p>
           </div>
-                    <Link href="/catpedia" className="shrink-0">
+          <Link href="/catpedia" className="shrink-0">
             <Button
               type="button"
               variant="ghost"
@@ -447,6 +458,36 @@ export default function BerandaPage() {
               Lihat Semua
             </Button>
           </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mt-5">
+          {artikelCatpedia.map((artikel) => (
+            <Card
+              key={artikel.id}
+              className="rounded-2xl border border-gray-200/80 bg-white shadow-sm py-0"
+            >
+              <CardContent className="p-5 sm:p-6">
+                <p className="text-orange-500 text-xs sm:text-sm font-semibold">
+                  {artikel.kategori}
+                </p>
+                <h3 className="mt-2 font-bold text-base sm:text-lg text-gray-800 leading-snug">
+                  {artikel.judul}
+                </h3>
+                <p className="mt-2 text-sm text-gray-500 leading-relaxed">
+                  {artikel.ringkasan}
+                </p>
+                <Link href={artikel.href} className="inline-block mt-4">
+                  <Button
+                    type="button"
+                    variant="link"
+                    className="h-auto p-0 text-orange-500 hover:text-orange-600 text-sm font-semibold"
+                  >
+                    Baca Selengkapnya →
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </section>
     </main>
