@@ -189,6 +189,13 @@ const artikelCatpedia = [
     ringkasan: "Pelajari kebiasaan sederhana untuk menjaga kesehatan kucing.",
     href: "/catpedia",
   },
+  {
+    id: "panduan-memilih-makanan-kucing",
+    kategori: "MAKANAN",
+    judul: "Panduan Memilih Makanan Kucing",
+    ringkasan: "Kenali jenis makanan yang sesuai dengan kebutuhan kucingmu.",
+    href: "/catpedia",
+  },
 ];
 
 export default function BerandaPage() {
