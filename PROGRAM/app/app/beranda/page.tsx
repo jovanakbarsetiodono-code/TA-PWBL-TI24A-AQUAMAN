@@ -126,6 +126,16 @@ const produkRekomendasi = [
     badge: "Favorit",
     gambar: "/image/aksesori/mainan-bola-kucing.jpg",
   },
+  {
+    id: "tempat-makan-kucing",
+    nama: "Tempat Makan Kucing",
+    harga: "Rp32.000",
+    rating: "4.8",
+    stok: "Stok tersedia",
+    terjual: "390",
+    badge: null,
+    gambar: "/image/aksesori/tempat-makan-kucing.webp",
+  },
 ];
 
 export default function BerandaPage() {
