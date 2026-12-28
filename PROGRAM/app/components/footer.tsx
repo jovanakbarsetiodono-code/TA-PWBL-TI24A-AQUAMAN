@@ -70,6 +70,11 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+
+          {/* CATCARE */}
+          <div>
+            <h4 className="font-bold text-sm sm:text-base">CATCARE</h4>
+          </div>
         </div>
 
         {/* Copyright */}
