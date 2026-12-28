@@ -159,6 +159,16 @@ const produkTerlaris = [
     badge: "Terlaris",
     gambar: "/image/aksesori/mainan-bola-kucing.jpg",
   },
+  {
+    id: "pasir-bentonite-markotop",
+    nama: "Pasir Bentonite Markotop Aroma Baby Powder",
+    harga: "Rp55.000",
+    rating: "4.9",
+    stok: "Stok tersedia",
+    terjual: "940",
+    badge: "Terlaris",
+    gambar: "/image/pasir/pasir-markotop-baby-powder.jpg",
+  },
 ];
 
 export default function BerandaPage() {
