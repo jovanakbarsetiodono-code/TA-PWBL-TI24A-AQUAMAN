@@ -116,6 +116,16 @@ const produkRekomendasi = [
     badge: null,
     gambar: "/image/pasir/pasir-tofu-natural.jpg",
   },
+  {
+    id: "mainan-bola-kucing",
+    nama: "Mainan Bola Kucing",
+    harga: "Rp15.000",
+    rating: "4.9",
+    stok: "Stok tersedia",
+    terjual: "980",
+    badge: "Favorit",
+    gambar: "/image/aksesori/mainan-bola-kucing.jpg",
+  },
 ];
 
 export default function BerandaPage() {
