@@ -96,7 +96,7 @@ const produkRekomendasi = [
     badge: null,
     gambar: "/image/vitamin/minyak-ikan-kucing.jpg",
   },
-    {
+  {
     id: "pasir-gumpal-wangi",
     nama: "Pasir Gumpal Wangi 10L",
     harga: "Rp65.000",
@@ -106,7 +106,16 @@ const produkRekomendasi = [
     badge: "Terlaris",
     gambar: "/image/pasir/pasir.kucing.jpg",
   },
-
+  {
+    id: "pasir-tofu-natural",
+    nama: "Pasir Tofu Natural 6L",
+    harga: "Rp55.000",
+    rating: "4.9",
+    stok: "Stok tersedia",
+    terjual: "380",
+    badge: null,
+    gambar: "/image/pasir/pasir-tofu-natural.jpg",
+  },
 ];
 
 export default function BerandaPage() {
