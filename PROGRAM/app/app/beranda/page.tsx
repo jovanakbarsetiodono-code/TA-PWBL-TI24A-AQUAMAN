@@ -297,6 +297,16 @@ export default function BerandaPage() {
           />
         </Link>
       </section>
+      {/* produk terlaris */}
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+              Produk Terlaris
+            </h2>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
