@@ -26,6 +26,25 @@ export default function Footer() {
             >
               Belanja
             </Link>
+
+            <ul className="mt-3 space-y-2 text-sm text-gray-400">
+              <li>
+                <Link
+                  href="/katalog?kategori=Makanan"
+                  className="hover:text-white transition-colors"
+                >
+                  Makanan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/katalog?kategori=Vitamin"
+                  className="hover:text-white transition-colors"
+                >
+                  Vitamin
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
