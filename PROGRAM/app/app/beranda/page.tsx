@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import Navbar from "../../components/navbar";
+import Footer from "@/components/footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -507,6 +508,7 @@ export default function BerandaPage() {
           ))}
         </div>
       </section>
+      <Footer />
     </main>
   );
 }
