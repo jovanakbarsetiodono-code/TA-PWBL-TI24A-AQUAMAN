@@ -304,6 +304,9 @@ export default function BerandaPage() {
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
               Produk Terlaris
             </h2>
+            <p className="text-sm text-gray-500 mt-1">
+              Produk pilihan yang banyak diminati pecinta kucing.
+            </p>
           </div>
         </div>
       </section>
