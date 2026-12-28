@@ -169,6 +169,16 @@ const produkTerlaris = [
     badge: "Terlaris",
     gambar: "/image/pasir/pasir-markotop-baby-powder.jpg",
   },
+  {
+    id: "meo-wet-food",
+    nama: "Me-O Wet Food Tuna for Kitten 80g",
+    harga: "Rp8.000",
+    rating: "4.8",
+    stok: "Stok tersedia",
+    terjual: "640",
+    badge: "Terlaris",
+    gambar: "/image/makanan/meo-wet-food-tuna-kitten.jpg",
+  },
 ];
 
 export default function BerandaPage() {
@@ -185,7 +195,6 @@ export default function BerandaPage() {
         />
       </section>
 
-      {/* Kategori Produk */}
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
         <div className="flex items-start justify-between gap-2 mb-3.5 sm:mb-5">
           <div className="min-w-0">
@@ -231,7 +240,6 @@ export default function BerandaPage() {
         </div>
       </section>
 
-      {/* Produk Rekomendasi */}
       <section
         id="rekomendasi"
         className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8"
@@ -318,7 +326,7 @@ export default function BerandaPage() {
         </div>
       </section>
 
-      {/* Banner Promo */}
+      {/* promo */}
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 pb-6 sm:pb-8">
         <Link
           href="/katalog"
@@ -336,10 +344,9 @@ export default function BerandaPage() {
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <p className="text-[13px] font-bold uppercase tracking-wider text-orange-500 mb-1">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-orange-500 mb-1">
               FAVORIT PELANGGAN
             </p>
-
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
               Produk Terlaris
             </h2>
