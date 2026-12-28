@@ -284,6 +284,19 @@ export default function BerandaPage() {
           ))}
         </div>
       </section>
+      {/* Banner Promo */}
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 pb-6 sm:pb-8">
+        <Link
+          href="/katalog"
+          className="block overflow-hidden rounded-2xl shadow-sm"
+        >
+          <img
+            src="/promo-catcare.png"
+            alt="Promo CATCARE"
+            className="w-full h-auto object-cover"
+          />
+        </Link>
+      </section>
     </main>
   );
 }
