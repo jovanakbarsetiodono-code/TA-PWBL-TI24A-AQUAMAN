@@ -438,6 +438,15 @@ export default function BerandaPage() {
               Tips sederhana untuk menjaga kucing tetap sehat.
             </p>
           </div>
+                    <Link href="/catpedia" className="shrink-0">
+            <Button
+              type="button"
+              variant="ghost"
+              className="text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
+            >
+              Lihat Semua
+            </Button>
+          </Link>
         </div>
       </section>
     </main>
