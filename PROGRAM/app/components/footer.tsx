@@ -16,6 +16,11 @@ export default function Footer() {
             </p>
           </div>
         </div>
+
+        {/* Copyright */}
+        <div className="border-t border-gray-800 mt-8 pt-5 text-center text-xs sm:text-sm text-gray-500">
+          © 2026 CATCARE. Semua hak dilindungi.
+        </div>
       </div>
     </footer>
   );
