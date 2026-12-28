@@ -222,11 +222,11 @@ export default function BerandaPage() {
               Pilih kebutuhan kucingmu
             </p>
           </div>
-          <Link href="/katalog" className="shrink-0">
+          <Link href="/katalog" className="shrink-0 cursor-pointer">
             <Button
               type="button"
               variant="ghost"
-              className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-[13px] sm:text-[15px] font-semibold px-2.5 sm:px-3 whitespace-nowrap"
+              className="cursor-pointer text-orange-600 hover:text-orange-700 hover:bg-orange-50 text-[13px] sm:text-[15px] font-semibold px-2.5 sm:px-3 whitespace-nowrap"
             >
               Lihat Semua
             </Button>
@@ -270,11 +270,11 @@ export default function BerandaPage() {
               Produk pilihan dari berbagai kebutuhan kucingmu
             </p>
           </div>
-          <Link href="/katalog" className="shrink-0">
+          <Link href="/katalog" className="shrink-0 cursor-pointer">
             <Button
               type="button"
               variant="ghost"
-              className="text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
+              className="cursor-pointer text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
             >
               Lihat Semua →
             </Button>
@@ -329,10 +329,10 @@ export default function BerandaPage() {
               </CardContent>
 
               <CardFooter className="p-3.5 sm:p-4 pt-2 mt-auto">
-                <Link href="/keranjang" className="block w-full">
+                <Link href="/keranjang" className="block w-full cursor-pointer">
                   <Button
                     type="button"
-                    className="w-full rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold h-10 sm:h-11 text-sm"
+                    className="w-full cursor-pointer rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold h-10 sm:h-11 text-sm"
                   >
                     + Keranjang
                   </Button>
@@ -361,7 +361,7 @@ export default function BerandaPage() {
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-orange-500 mb-1">
+            <p className="text-[13px] font-bold uppercase tracking-wider text-orange-500 mb-1">
               FAVORIT PELANGGAN
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
@@ -371,11 +371,11 @@ export default function BerandaPage() {
               Produk pilihan yang banyak diminati pecinta kucing.
             </p>
           </div>
-          <Link href="/katalog" className="shrink-0">
+          <Link href="/katalog" className="shrink-0 cursor-pointer">
             <Button
               type="button"
               variant="ghost"
-              className="text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
+              className="cursor-pointer text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
             >
               Lihat Semua →
             </Button>
@@ -430,10 +430,10 @@ export default function BerandaPage() {
               </CardContent>
 
               <CardFooter className="p-3.5 sm:p-4 pt-2 mt-auto">
-                <Link href="/keranjang" className="block w-full">
+                <Link href="/keranjang" className="block w-full cursor-pointer">
                   <Button
                     type="button"
-                    className="w-full rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold h-10 sm:h-11 text-sm"
+                    className="w-full cursor-pointer rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold h-10 sm:h-11 text-sm"
                   >
                     + Keranjang
                   </Button>
@@ -456,11 +456,11 @@ export default function BerandaPage() {
               Tips sederhana untuk menjaga kucing tetap sehat.
             </p>
           </div>
-          <Link href="/catpedia" className="shrink-0">
+          <Link href="/catpedia" className="shrink-0 cursor-pointer">
             <Button
               type="button"
               variant="ghost"
-              className="text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
+              className="cursor-pointer text-orange-500 hover:text-orange-600 hover:bg-orange-50 text-sm sm:text-base font-semibold px-2.5 whitespace-nowrap"
             >
               Lihat Semua
             </Button>
@@ -483,11 +483,11 @@ export default function BerandaPage() {
                 <p className="mt-2 text-sm text-gray-500 leading-relaxed">
                   {artikel.ringkasan}
                 </p>
-                <Link href={artikel.href} className="inline-block mt-4">
+                <Link href={artikel.href} className="inline-block mt-4 cursor-pointer">
                   <Button
                     type="button"
                     variant="link"
-                    className="h-auto p-0 text-orange-500 hover:text-orange-600 text-sm font-semibold"
+                    className="cursor-pointer h-auto p-0 text-orange-500 hover:text-orange-600 text-sm font-semibold"
                   >
                     Baca Selengkapnya →
                   </Button>
