@@ -196,6 +196,13 @@ const artikelCatpedia = [
     ringkasan: "Kenali jenis makanan yang sesuai dengan kebutuhan kucingmu.",
     href: "/catpedia",
   },
+  {
+    id: "tips-grooming-kucing",
+    kategori: "GROOMING",
+    judul: "Tips Grooming Kucing di Rumah",
+    ringkasan: "Tips menjaga bulu dan kebersihan kucing agar tetap nyaman.",
+    href: "/catpedia",
+  },
 ];
 
 export default function BerandaPage() {
@@ -483,7 +490,10 @@ export default function BerandaPage() {
                 <p className="mt-2 text-sm text-gray-500 leading-relaxed">
                   {artikel.ringkasan}
                 </p>
-                <Link href={artikel.href} className="inline-block mt-4 cursor-pointer">
+                <Link
+                  href={artikel.href}
+                  className="inline-block mt-4 cursor-pointer"
+                >
                   <Button
                     type="button"
                     variant="link"
