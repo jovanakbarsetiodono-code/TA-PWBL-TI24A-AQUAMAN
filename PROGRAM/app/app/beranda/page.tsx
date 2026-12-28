@@ -426,6 +426,20 @@ export default function BerandaPage() {
           ))}
         </div>
       </section>
+            {/* Catpedia */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 pb-12 sm:pb-16">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-orange-500 text-sm font-semibold">CATPEDIA</p>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
+              Informasi Perawatan
+            </h2>
+            <p className="text-sm text-gray-500 mt-1">
+              Tips sederhana untuk menjaga kucing tetap sehat.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
