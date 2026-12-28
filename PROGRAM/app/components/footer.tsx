@@ -10,6 +10,10 @@ export default function Footer() {
               alt="CATCARE"
               className="w-32 sm:w-40 h-auto"
             />
+            <p className="mt-3 text-gray-400 text-sm leading-relaxed">
+              Platform digital untuk kebutuhan dan perawatan kucing
+              kesayanganmu.
+            </p>
           </div>
         </div>
       </div>
