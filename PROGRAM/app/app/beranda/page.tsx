@@ -464,7 +464,7 @@ export default function BerandaPage() {
           {artikelCatpedia.map((artikel) => (
             <Card
               key={artikel.id}
-              className="rounded-2xl border border-gray-200/80 bg-white shadow-sm py-0"
+              className="rounded-2xl border-0 border-none ring-0 bg-white shadow-sm py-0"
             >
               <CardContent className="p-5 sm:p-6">
                 <p className="text-orange-500 text-xs sm:text-sm font-semibold">
