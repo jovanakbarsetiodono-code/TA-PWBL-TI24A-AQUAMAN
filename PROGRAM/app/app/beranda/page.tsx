@@ -149,6 +149,16 @@ const produkTerlaris = [
     badge: "Terlaris",
     gambar: "/image/makanan/royal-canin-kitten.jpg",
   },
+  {
+    id: "mainan-bola-kucing",
+    nama: "Mainan Bola Kucing",
+    harga: "Rp15.000",
+    rating: "4.9",
+    stok: "Stok tersedia",
+    terjual: "980",
+    badge: "Terlaris",
+    gambar: "/image/aksesori/mainan-bola-kucing.jpg",
+  },
 ];
 
 export default function BerandaPage() {
