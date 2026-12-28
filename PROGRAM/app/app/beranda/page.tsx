@@ -96,6 +96,17 @@ const produkRekomendasi = [
     badge: null,
     gambar: "/image/vitamin/minyak-ikan-kucing.jpg",
   },
+    {
+    id: "pasir-gumpal-wangi",
+    nama: "Pasir Gumpal Wangi 10L",
+    harga: "Rp65.000",
+    rating: "4.8",
+    stok: "Stok tersedia",
+    terjual: "720",
+    badge: "Terlaris",
+    gambar: "/image/pasir/pasir.kucing.jpg",
+  },
+
 ];
 
 export default function BerandaPage() {
