@@ -44,6 +44,16 @@ export default async function ArticleDetailPage({
     <main className="min-h-screen bg-[#FFF9F1] flex flex-col font-sans">
       <Navbar />
       <section className="max-w-4xl w-full mx-auto px-4 sm:px-6 pt-8 pb-14 flex-1">
+        <div className="mb-6">
+          <Link
+            href="/catpedia"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-orange-600 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Kembali ke Catpedia</span>
+          </Link>
+        </div>
+
         <h1 className="text-2xl font-bold text-[#292D35]">{article.title}</h1>
       </section>
       <FooterMinimal />
