@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Search } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Search } from "lucide-react";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,6 @@ interface Article {
   category: "Perawatan" | "Makanan" | "Grooming" | "Kesehatan";
   title: string;
   excerpt: string;
-  readTime: string;
   date: string;
 }
 
@@ -23,7 +23,6 @@ const articles: Article[] = [
     title: "Cara Merawat Kucing agar Tetap Sehat",
     excerpt:
       "Pelajari kebiasaan sederhana untuk menjaga kesehatan kucing, mulai dari hidrasi harian hingga kebersihan lingkungan.",
-    readTime: "4 menit baca",
     date: "20 Nov 2026",
   },
   {
@@ -32,7 +31,6 @@ const articles: Article[] = [
     title: "Panduan Memilih Makanan Kucing",
     excerpt:
       "Kenali jenis makanan yang sesuai dengan kebutuhan nutrisi kucingmu, perbedaan dry food dan wet food.",
-    readTime: "5 menit baca",
     date: "22 Nov 2026",
   },
   {
@@ -41,7 +39,6 @@ const articles: Article[] = [
     title: "Tips Grooming Kucing di Rumah",
     excerpt:
       "Tips menjaga bulu dan kebersihan kucing agar tetap nyaman tanpa stres, cara memotong kuku, dan mandi.",
-    readTime: "4 menit baca",
     date: "24 Nov 2026",
   },
   {
@@ -50,7 +47,6 @@ const articles: Article[] = [
     title: "Mengenali Tanda Kucing Stres dan Solusinya",
     excerpt:
       "Pahami bahasa tubuh kucing saat cemas akibat perubahan lingkungan dan solusi menenangkannya.",
-    readTime: "3 menit baca",
     date: "25 Nov 2026",
   },
   {
@@ -59,7 +55,6 @@ const articles: Article[] = [
     title: "Jadwal Vaksinasi Wajib untuk Kucing",
     excerpt:
       "Ketahui tahapan vaksin F3, F4, dan rabies sejak usia kitten agar kucing terlindungi dari virus berbahaya.",
-    readTime: "5 menit baca",
     date: "26 Nov 2026",
   },
   {
@@ -68,7 +63,6 @@ const articles: Article[] = [
     title: "Cara Mengatasi Hairball pada Kucing",
     excerpt:
       "Langkah praktis mencegah penumpukan bola bulu di saluran pencernaan kucing rumahan.",
-    readTime: "3 menit baca",
     date: "26 Nov 2026",
   },
 ];
@@ -81,9 +75,17 @@ const categories = [
   "Kesehatan",
 ];
 
+const categoryColors: Record<Article["category"], string> = {
+  Perawatan: "bg-orange-50 text-orange-600 border-orange-200/70",
+  Makanan: "bg-emerald-50 text-emerald-600 border-emerald-200/70",
+  Grooming: "bg-sky-50 text-sky-600 border-sky-200/70",
+  Kesehatan: "bg-rose-50 text-rose-600 border-rose-200/70",
+};
+
 export default function CatpediaPage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua Topik");
   const [searchQuery, setSearchQuery] = useState("");
+  const visibleCardCount = 1;
 
   const filteredArticles = articles.filter((article) => {
     const matchCategory =
@@ -94,6 +96,8 @@ export default function CatpediaPage() {
       article.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     return matchCategory && matchSearch;
   });
+
+  const visibleArticles = filteredArticles.slice(0, visibleCardCount);
 
   return (
     <main className="min-h-screen bg-[#FFF9F1] flex flex-col font-sans">
@@ -153,6 +157,47 @@ export default function CatpediaPage() {
               className="pl-10 pr-4 h-10 rounded-xl bg-gray-50/70 border-gray-200/80 text-sm text-gray-800 placeholder:text-gray-400 focus-visible:ring-orange-400 focus-visible:border-orange-400"
             />
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visibleArticles.map((article) => (
+            <article
+              key={article.slug}
+              className="bg-white rounded-2xl border border-orange-100/80 p-6 shadow-xs flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span
+                    className={`text-xs font-semibold px-3 py-1 rounded-full border ${
+                      categoryColors[article.category]
+                    }`}
+                  >
+                    {article.category}
+                  </span>
+                </div>
+
+                <h2 className="text-lg font-bold text-[#292D35] leading-snug mb-2.5">
+                  {article.title}
+                </h2>
+
+                <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
+                  {article.excerpt}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
+                <span className="text-xs text-gray-400">{article.date}</span>
+
+                <Link
+                  href={`/catpedia/${article.slug}`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-orange-500 hover:text-orange-600"
+                >
+                  <span>Baca Selengkapnya</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
