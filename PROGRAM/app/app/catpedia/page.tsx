@@ -13,7 +13,6 @@ interface Article {
   category: "Perawatan" | "Makanan" | "Grooming" | "Kesehatan";
   title: string;
   excerpt: string;
-  date: string;
 }
 
 const articles: Article[] = [
@@ -23,7 +22,6 @@ const articles: Article[] = [
     title: "Cara Merawat Kucing agar Tetap Sehat",
     excerpt:
       "Pelajari kebiasaan sederhana untuk menjaga kesehatan kucing, mulai dari hidrasi harian hingga kebersihan lingkungan.",
-    date: "20 Nov 2026",
   },
   {
     slug: "panduan-memilih-makanan-kucing",
@@ -31,7 +29,6 @@ const articles: Article[] = [
     title: "Panduan Memilih Makanan Kucing",
     excerpt:
       "Kenali jenis makanan yang sesuai dengan kebutuhan nutrisi kucingmu, perbedaan dry food dan wet food.",
-    date: "22 Nov 2026",
   },
   {
     slug: "tips-grooming-kucing-di-rumah",
@@ -39,7 +36,6 @@ const articles: Article[] = [
     title: "Tips Grooming Kucing di Rumah",
     excerpt:
       "Tips menjaga bulu dan kebersihan kucing agar tetap nyaman tanpa stres, cara memotong kuku, dan mandi.",
-    date: "24 Nov 2026",
   },
   {
     slug: "mengenali-tanda-kucing-stres-dan-solusinya",
@@ -47,7 +43,6 @@ const articles: Article[] = [
     title: "Mengenali Tanda Kucing Stres dan Solusinya",
     excerpt:
       "Pahami bahasa tubuh kucing saat cemas akibat perubahan lingkungan dan solusi menenangkannya.",
-    date: "25 Nov 2026",
   },
   {
     slug: "jadwal-vaksinasi-wajib-untuk-kucing",
@@ -55,7 +50,6 @@ const articles: Article[] = [
     title: "Jadwal Vaksinasi Wajib untuk Kucing",
     excerpt:
       "Ketahui tahapan vaksin F3, F4, dan rabies sejak usia kitten agar kucing terlindungi dari virus berbahaya.",
-    date: "26 Nov 2026",
   },
   {
     slug: "cara-mengatasi-hairball-pada-kucing",
@@ -63,7 +57,6 @@ const articles: Article[] = [
     title: "Cara Mengatasi Hairball pada Kucing",
     excerpt:
       "Langkah praktis mencegah penumpukan bola bulu di saluran pencernaan kucing rumahan.",
-    date: "26 Nov 2026",
   },
 ];
 
@@ -163,7 +156,7 @@ export default function CatpediaPage() {
           {visibleArticles.map((article) => (
             <article
               key={article.slug}
-              className="bg-white rounded-2xl border border-orange-100/80 p-6 shadow-xs flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-orange-100/80 p-6 shadow-xs flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm hover:border-orange-200"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
@@ -176,7 +169,7 @@ export default function CatpediaPage() {
                   </span>
                 </div>
 
-                <h2 className="text-lg font-bold text-[#292D35] leading-snug mb-2.5">
+                <h2 className="text-lg font-bold text-[#292D35] leading-snug mb-2.5 transition-colors group-hover:text-orange-600">
                   {article.title}
                 </h2>
 
@@ -185,15 +178,13 @@ export default function CatpediaPage() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
-                <span className="text-xs text-gray-400">{article.date}</span>
-
+              <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-end">
                 <Link
                   href={`/catpedia/${article.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-orange-500 hover:text-orange-600"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-orange-500 transition-colors group-hover:text-orange-600"
                 >
                   <span>Baca Selengkapnya</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </article>
