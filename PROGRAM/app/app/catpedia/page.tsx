@@ -44,6 +44,13 @@ const articles: Article[] = [
     excerpt:
       "Pahami bahasa tubuh kucing saat cemas akibat perubahan lingkungan dan solusi menenangkannya.",
   },
+  {
+    slug: "jadwal-vaksinasi-wajib-untuk-kucing",
+    category: "Kesehatan",
+    title: "Jadwal Vaksinasi Wajib untuk Kucing",
+    excerpt:
+      "Ketahui tahapan vaksin F3, F4, dan rabies sejak usia kitten agar kucing terlindungi dari virus berbahaya.",
+  },
 ];
 
 const categories = [
