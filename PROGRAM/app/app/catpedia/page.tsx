@@ -37,27 +37,6 @@ const articles: Article[] = [
     excerpt:
       "Tips menjaga bulu dan kebersihan kucing agar tetap nyaman tanpa stres, cara memotong kuku, dan mandi.",
   },
-  {
-    slug: "mengenali-tanda-kucing-stres-dan-solusinya",
-    category: "Kesehatan",
-    title: "Mengenali Tanda Kucing Stres dan Solusinya",
-    excerpt:
-      "Pahami bahasa tubuh kucing saat cemas akibat perubahan lingkungan dan solusi menenangkannya.",
-  },
-  {
-    slug: "jadwal-vaksinasi-wajib-untuk-kucing",
-    category: "Kesehatan",
-    title: "Jadwal Vaksinasi Wajib untuk Kucing",
-    excerpt:
-      "Ketahui tahapan vaksin F3, F4, dan rabies sejak usia kitten agar kucing terlindungi dari virus berbahaya.",
-  },
-  {
-    slug: "cara-mengatasi-hairball-pada-kucing",
-    category: "Perawatan",
-    title: "Cara Mengatasi Hairball pada Kucing",
-    excerpt:
-      "Langkah praktis mencegah penumpukan bola bulu di saluran pencernaan kucing rumahan.",
-  },
 ];
 
 const categories = [
@@ -73,7 +52,6 @@ const badgeClass = "bg-orange-50 text-orange-600 border-orange-200/70";
 export default function CatpediaPage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua Topik");
   const [searchQuery, setSearchQuery] = useState("");
-  const visibleCardCount = 3;
 
   const filteredArticles = articles.filter((article) => {
     const matchCategory =
@@ -84,8 +62,6 @@ export default function CatpediaPage() {
       article.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     return matchCategory && matchSearch;
   });
-
-  const visibleArticles = filteredArticles.slice(0, visibleCardCount);
 
   return (
     <main className="min-h-screen bg-[#FFF9F1] flex flex-col font-sans">
@@ -148,7 +124,7 @@ export default function CatpediaPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleArticles.map((article) => (
+          {filteredArticles.map((article) => (
             <article
               key={article.slug}
               className="group bg-white rounded-2xl border border-orange-100/80 p-6 shadow-xs flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm hover:border-orange-200"
