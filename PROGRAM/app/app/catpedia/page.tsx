@@ -84,6 +84,11 @@ export default function CatpediaPage() {
     return matchCategory && matchSearch;
   });
 
+  const handleResetFilter = () => {
+    setSelectedCategory("Semua Topik");
+    setSearchQuery("");
+  };
+
   return (
     <main className="min-h-screen bg-[#FFF9F1] flex flex-col font-sans">
       <Navbar />
@@ -144,44 +149,64 @@ export default function CatpediaPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredArticles.map((article) => (
-            <article
-              key={article.slug}
-              className="group bg-white rounded-2xl border border-orange-100/80 p-6 shadow-xs flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm hover:border-orange-200"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span
-                    className={`text-xs font-semibold px-3 py-1 rounded-full border ${badgeClass}`}
-                  >
-                    {article.category}
-                  </span>
+        {filteredArticles.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredArticles.map((article) => (
+              <article
+                key={article.slug}
+                className="group bg-white rounded-2xl border border-orange-100/80 p-6 shadow-xs flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm hover:border-orange-200"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span
+                      className={`text-xs font-semibold px-3 py-1 rounded-full border ${badgeClass}`}
+                    >
+                      {article.category}
+                    </span>
+                  </div>
+
+                  <h2 className="text-lg font-bold text-[#292D35] leading-snug mb-2.5 transition-colors group-hover:text-orange-600">
+                    {article.title}
+                  </h2>
+
+                  <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
+                    {article.excerpt}
+                  </p>
                 </div>
 
-                <h2 className="text-lg font-bold text-[#292D35] leading-snug mb-2.5 transition-colors group-hover:text-orange-600">
-                  {article.title}
-                </h2>
-
-                <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
-                  {article.excerpt}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-end">
-                <Link
-                  href={`/catpedia/${article.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-orange-500 transition-colors group-hover:text-orange-600"
-                >
-                  <span>Baca Selengkapnya</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-end">
+                  <Link
+                    href={`/catpedia/${article.slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-orange-500 transition-colors group-hover:text-orange-600"
+                  >
+                    <span>Baca Selengkapnya</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="bg-white rounded-2xl border border-orange-100/80 px-6 py-10 text-center">
+            <Search className="w-7 h-7 text-orange-400 mx-auto mb-3 stroke-[1.75]" />
+            <h2 className="text-base font-bold text-[#292D35] mb-1">
+              Artikel tidak ditemukan
+            </h2>
+            <p className="text-sm text-gray-500 max-w-sm mx-auto mb-4">
+              Tidak ada panduan yang sesuai dengan filter atau kata kunci ini.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleResetFilter}
+              className="cursor-pointer rounded-xl border-orange-200 text-orange-600 hover:bg-orange-50 hover:text-orange-700"
+            >
+              Reset Filter
+            </Button>
+          </div>
+        )}
       </section>
-
       <FooterMinimal />
     </main>
   );
