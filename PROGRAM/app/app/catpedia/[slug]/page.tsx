@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Clock } from "lucide-react";
 import Navbar from "@/components/navbar";
@@ -46,6 +47,25 @@ export function generateStaticParams() {
   return articles.map((article) => ({
     slug: article.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: ArticleDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
+
+  if (!article) {
+    return {
+      title: "Artikel Tidak Ditemukan | CATCARE",
+      description: "Panduan edukasi perawatan kucing di Catpedia CATCARE.",
+    };
+  }
+
+  return {
+    title: `${article.title} | CATCARE`,
+    description: article.excerpt,
+  };
 }
 
 async function ArticleDetailContent({ params }: ArticleDetailPageProps) {
