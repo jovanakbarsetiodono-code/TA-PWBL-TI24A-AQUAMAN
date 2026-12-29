@@ -37,6 +37,13 @@ const articles: Article[] = [
     excerpt:
       "Tips menjaga bulu dan kebersihan kucing agar tetap nyaman tanpa stres, cara memotong kuku, dan mandi.",
   },
+  {
+    slug: "mengenali-tanda-kucing-stres-dan-solusinya",
+    category: "Kesehatan",
+    title: "Mengenali Tanda Kucing Stres dan Solusinya",
+    excerpt:
+      "Pahami bahasa tubuh kucing saat cemas akibat perubahan lingkungan dan solusi menenangkannya.",
+  },
 ];
 
 const categories = [
