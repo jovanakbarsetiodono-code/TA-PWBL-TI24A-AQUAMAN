@@ -100,7 +100,6 @@ export default function CatpediaPage() {
       <Navbar />
 
       <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-12 flex-1">
-        {/* Minimalist Top Bar: Judul Ringkas & Info Jumlah Panduan */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-orange-200/60">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-orange-500 uppercase mb-1.5">
@@ -121,7 +120,6 @@ export default function CatpediaPage() {
           </p>
         </div>
 
-        {/* Modern Unified Toolbar: Filter Kategori */}
         <div className="mt-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/90 backdrop-blur-xs p-2.5 rounded-2xl border border-orange-100/80 shadow-xs">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
             {categories.map((category) => {
@@ -143,6 +141,17 @@ export default function CatpediaPage() {
                 </Button>
               );
             })}
+          </div>
+
+          <div className="relative w-full md:w-72 shrink-0">
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari topik atau tips..."
+              className="pl-10 pr-4 h-10 rounded-xl bg-gray-50/70 border-gray-200/80 text-sm text-gray-800 placeholder:text-gray-400 focus-visible:ring-orange-400 focus-visible:border-orange-400"
+            />
           </div>
         </div>
       </section>
