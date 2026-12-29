@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Search } from "lucide-react";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface Article {
   slug: string;
@@ -81,12 +83,17 @@ const categories = [
 
 export default function CatpediaPage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua Topik");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredArticles = articles.filter(
-    (article) =>
+  const filteredArticles = articles.filter((article) => {
+    const matchCategory =
       selectedCategory === "Semua Topik" ||
-      article.category === selectedCategory
-  );
+      article.category === selectedCategory;
+    const matchSearch =
+      article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      article.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCategory && matchSearch;
+  });
 
   return (
     <main className="min-h-screen bg-[#FFF9F1] flex flex-col font-sans">
