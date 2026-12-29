@@ -79,10 +79,30 @@ const categories = [
 
 export default function CatpediaPage() {
   return (
-    <main className="min-h-screen bg-[#FFF9F1] flex flex-col">
+    <main className="min-h-screen bg-[#FFF9F1] flex flex-col font-sans">
       <Navbar />
 
-      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-12 flex-1" />
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-12 flex-1">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-orange-200/60">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-orange-500 uppercase mb-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+              <span>Catpedia</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#292D35] tracking-tight leading-tight">
+              Panduan &amp; Edukasi Si Cat
+            </h1>
+          </div>
+
+          <p className="text-xs sm:text-sm text-gray-500 leading-none sm:pb-1">
+            Menampilkan{" "}
+            <span className="font-semibold text-gray-800">
+              {articles.length} panduan
+            </span>{" "}
+            perawatan kucing
+          </p>
+        </div>
+      </section>
 
       <FooterMinimal />
     </main>
