@@ -69,6 +69,14 @@ const articles: Article[] = [
   },
 ];
 
+const categories = [
+  "Semua Topik",
+  "Perawatan",
+  "Makanan",
+  "Grooming",
+  "Kesehatan",
+];
+
 export default function CatpediaPage() {
   return (
     <main className="min-h-screen bg-[#FFF9F1] flex flex-col">
