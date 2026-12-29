@@ -78,7 +78,7 @@ const categoryColors: Record<Article["category"], string> = {
 export default function CatpediaPage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua Topik");
   const [searchQuery, setSearchQuery] = useState("");
-  const visibleCardCount = 1;
+  const visibleCardCount = 2;
 
   const filteredArticles = articles.filter((article) => {
     const matchCategory =
