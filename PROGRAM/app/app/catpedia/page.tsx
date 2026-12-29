@@ -7,66 +7,7 @@ import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
-interface Article {
-  slug: string;
-  category: "Perawatan" | "Makanan" | "Grooming" | "Kesehatan";
-  title: string;
-  excerpt: string;
-}
-
-const articles: Article[] = [
-  {
-    slug: "cara-merawat-kucing-agar-tetap-sehat",
-    category: "Perawatan",
-    title: "Cara Merawat Kucing agar Tetap Sehat",
-    excerpt:
-      "Pelajari kebiasaan sederhana untuk menjaga kesehatan kucing, mulai dari hidrasi harian hingga kebersihan lingkungan.",
-  },
-  {
-    slug: "panduan-memilih-makanan-kucing",
-    category: "Makanan",
-    title: "Panduan Memilih Makanan Kucing",
-    excerpt:
-      "Kenali jenis makanan yang sesuai dengan kebutuhan nutrisi kucingmu, perbedaan dry food dan wet food.",
-  },
-  {
-    slug: "tips-grooming-kucing-di-rumah",
-    category: "Grooming",
-    title: "Tips Grooming Kucing di Rumah",
-    excerpt:
-      "Tips menjaga bulu dan kebersihan kucing agar tetap nyaman tanpa stres, cara memotong kuku, dan mandi.",
-  },
-  {
-    slug: "mengenali-tanda-kucing-stres-dan-solusinya",
-    category: "Kesehatan",
-    title: "Mengenali Tanda Kucing Stres dan Solusinya",
-    excerpt:
-      "Pahami bahasa tubuh kucing saat cemas akibat perubahan lingkungan dan solusi menenangkannya.",
-  },
-  {
-    slug: "jadwal-vaksinasi-wajib-untuk-kucing",
-    category: "Kesehatan",
-    title: "Jadwal Vaksinasi Wajib untuk Kucing",
-    excerpt:
-      "Ketahui tahapan vaksin F3, F4, dan rabies sejak usia kitten agar kucing terlindungi dari virus berbahaya.",
-  },
-  {
-    slug: "cara-mengatasi-hairball-pada-kucing",
-    category: "Perawatan",
-    title: "Cara Mengatasi Hairball pada Kucing",
-    excerpt:
-      "Langkah praktis mencegah penumpukan bola bulu di saluran pencernaan kucing rumahan.",
-  },
-];
-
-const categories = [
-  "Semua Topik",
-  "Perawatan",
-  "Makanan",
-  "Grooming",
-  "Kesehatan",
-];
+import { articles, categories } from "@/lib/catpedia-data";
 
 const badgeClass = "bg-orange-50 text-orange-600 border-orange-200/70";
 
@@ -207,6 +148,7 @@ export default function CatpediaPage() {
           </div>
         )}
       </section>
+
       <FooterMinimal />
     </main>
   );
