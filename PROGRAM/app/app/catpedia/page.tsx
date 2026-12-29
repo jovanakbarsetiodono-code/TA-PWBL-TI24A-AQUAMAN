@@ -51,6 +51,13 @@ const articles: Article[] = [
     excerpt:
       "Ketahui tahapan vaksin F3, F4, dan rabies sejak usia kitten agar kucing terlindungi dari virus berbahaya.",
   },
+  {
+    slug: "cara-mengatasi-hairball-pada-kucing",
+    category: "Perawatan",
+    title: "Cara Mengatasi Hairball pada Kucing",
+    excerpt:
+      "Langkah praktis mencegah penumpukan bola bulu di saluran pencernaan kucing rumahan.",
+  },
 ];
 
 const categories = [
