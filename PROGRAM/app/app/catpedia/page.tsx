@@ -68,17 +68,12 @@ const categories = [
   "Kesehatan",
 ];
 
-const categoryColors: Record<Article["category"], string> = {
-  Perawatan: "bg-orange-50 text-orange-600 border-orange-200/70",
-  Makanan: "bg-emerald-50 text-emerald-600 border-emerald-200/70",
-  Grooming: "bg-sky-50 text-sky-600 border-sky-200/70",
-  Kesehatan: "bg-rose-50 text-rose-600 border-rose-200/70",
-};
+const badgeClass = "bg-orange-50 text-orange-600 border-orange-200/70";
 
 export default function CatpediaPage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua Topik");
   const [searchQuery, setSearchQuery] = useState("");
-  const visibleCardCount = 2;
+  const visibleCardCount = 3;
 
   const filteredArticles = articles.filter((article) => {
     const matchCategory =
@@ -161,9 +156,7 @@ export default function CatpediaPage() {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
-                    className={`text-xs font-semibold px-3 py-1 rounded-full border ${
-                      categoryColors[article.category]
-                    }`}
+                    className={`text-xs font-semibold px-3 py-1 rounded-full border ${badgeClass}`}
                   >
                     {article.category}
                   </span>
