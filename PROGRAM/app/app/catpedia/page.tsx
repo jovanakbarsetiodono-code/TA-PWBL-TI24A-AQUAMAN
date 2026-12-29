@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
+import { Button } from "@/components/ui/button";
 
 interface Article {
   slug: string;
@@ -78,6 +80,14 @@ const categories = [
 ];
 
 export default function CatpediaPage() {
+  const [selectedCategory, setSelectedCategory] = useState("Semua Topik");
+
+  const filteredArticles = articles.filter(
+    (article) =>
+      selectedCategory === "Semua Topik" ||
+      article.category === selectedCategory
+  );
+
   return (
     <main className="min-h-screen bg-[#FFF9F1] flex flex-col font-sans">
       <Navbar />
@@ -97,7 +107,7 @@ export default function CatpediaPage() {
           <p className="text-xs sm:text-sm text-gray-500 leading-none sm:pb-1">
             Menampilkan{" "}
             <span className="font-semibold text-gray-800">
-              {articles.length} panduan
+              {filteredArticles.length} panduan
             </span>{" "}
             perawatan kucing
           </p>
