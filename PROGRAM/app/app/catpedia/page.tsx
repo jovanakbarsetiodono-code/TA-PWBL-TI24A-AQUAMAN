@@ -114,9 +114,29 @@ export default function CatpediaPage() {
           </p>
         </div>
 
-        {/* Modern Unified Toolbar: Wadah Filter Kategori */}
+        {/* Modern Unified Toolbar: Filter Kategori */}
         <div className="mt-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/90 backdrop-blur-xs p-2.5 rounded-2xl border border-orange-100/80 shadow-xs">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar" />
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
+            {categories.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <Button
+                  key={category}
+                  type="button"
+                  size="sm"
+                  variant={isActive ? "default" : "ghost"}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`shrink-0 cursor-pointer px-4 py-2 h-auto rounded-xl font-semibold text-xs sm:text-sm transition-all ${
+                    isActive
+                      ? "bg-orange-500 text-white shadow-xs hover:bg-orange-600"
+                      : "text-gray-600 hover:bg-orange-50 hover:text-orange-600"
+                  }`}
+                >
+                  {category}
+                </Button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
