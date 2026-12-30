@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import * as bcrypt from 'bcrypt';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
 
@@ -443,8 +444,26 @@ async function main() {
     });
   }
 
+  const adminPasswordHash = await bcrypt.hash('admin123', 10);
+  await prisma.user.upsert({
+    where: { email: 'admin@catcare.id' },
+    update: {
+      name: 'Admin CatCare',
+      password: adminPasswordHash,
+      role: 'ADMIN',
+    },
+    create: {
+      name: 'Admin CatCare',
+      email: 'admin@catcare.id',
+      password: adminPasswordHash,
+      phone: '081200000001',
+      address: 'Kantor CatCare, Bandar Lampung',
+      role: 'ADMIN',
+    },
+  });
+
   console.log(
-    `Seed selesai: ${categoriesData.length} kategori, ${productsData.length} produk, ${catpediaData.length} artikel Catpedia, ${catCareData.length} tips Cat Care.`,
+    `Seed selesai: ${categoriesData.length} kategori, ${productsData.length} produk, ${catpediaData.length} artikel Catpedia, ${catCareData.length} tips Cat Care, 1 akun ADMIN.`,
   );
 }
 
