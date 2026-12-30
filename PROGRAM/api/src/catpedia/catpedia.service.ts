@@ -11,6 +11,7 @@ import type { CreateCatpediaDto } from './dto/create-catpedia.dto';
 import type { UpdateCatpediaDto } from './dto/update-catpedia.dto';
 
 export interface FindCatpediaQuery {
+  category?: string;
   breed?: string;
   q?: string;
   search?: string;
@@ -38,9 +39,9 @@ export class CatpediaService {
   async findAll(query: FindCatpediaQuery) {
     const where: Prisma.CatpediaArticleWhereInput = { isPublished: true };
 
-    const breed = query.breed?.trim();
-    if (breed) {
-      where.category = { contains: breed, mode: 'insensitive' };
+    const categoryFilter = (query.category ?? query.breed)?.trim();
+    if (categoryFilter && categoryFilter.toLowerCase() !== 'semua topik') {
+      where.category = { equals: categoryFilter, mode: 'insensitive' };
     }
 
     const search = (query.q ?? query.search)?.trim();
@@ -64,6 +65,23 @@ export class CatpediaService {
     };
   }
 
+  async findCategories() {
+    const rows = await this.prisma.catpediaArticle.findMany({
+      where: { isPublished: true },
+      orderBy: { id: 'asc' },
+      select: { category: true },
+      distinct: ['category'],
+    });
+
+    const categories = ['Semua Topik', ...rows.map((row) => row.category)];
+
+    return {
+      message: 'Daftar kategori Catpedia berhasil diambil',
+      totalCategories: categories.length,
+      data: categories,
+    };
+  }
+
   async findOne(idOrSlug: string) {
     const raw = idOrSlug.trim();
     const numericId = Number(raw);
@@ -77,9 +95,33 @@ export class CatpediaService {
       throw new NotFoundException(`Artikel Catpedia "${raw}" tidak ditemukan`);
     }
 
+    const others = await this.prisma.catpediaArticle.findMany({
+      where: {
+        isPublished: true,
+        id: { not: data.id },
+      },
+      orderBy: { id: 'asc' },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        category: true,
+        excerpt: true,
+        readTime: true,
+        image: true,
+      },
+    });
+
+    const sameCategory = others.filter((item) => item.category === data.category);
+    const otherCategories = others.filter(
+      (item) => item.category !== data.category,
+    );
+    const relatedArticles = [...sameCategory, ...otherCategories].slice(0, 3);
+
     return {
       message: 'Detail artikel Catpedia berhasil diambil',
       data,
+      relatedArticles,
     };
   }
 

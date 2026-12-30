@@ -19,11 +19,17 @@ export class CatpediaController {
 
   @Get()
   findAll(
+    @Query('category') category?: string,
     @Query('breed') breed?: string,
     @Query('q') q?: string,
     @Query('search') search?: string,
   ) {
-    return this.catpediaService.findAll({ breed, q, search });
+    return this.catpediaService.findAll({ category, breed, q, search });
+  }
+
+  @Get('categories')
+  findCategories() {
+    return this.catpediaService.findCategories();
   }
 
   @Get(':idOrSlug')
