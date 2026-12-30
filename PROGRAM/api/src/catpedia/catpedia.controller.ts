@@ -8,7 +8,11 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { AuthGuard } from '../auth/guards/auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
 import { CatpediaService } from './catpedia.service';
 import type { CreateCatpediaDto } from './dto/create-catpedia.dto';
 import type { UpdateCatpediaDto } from './dto/update-catpedia.dto';
@@ -38,11 +42,15 @@ export class CatpediaController {
   }
 
   @Post()
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles('ADMIN')
   create(@Body() body: CreateCatpediaDto) {
     return this.catpediaService.create(body);
   }
 
   @Patch(':id')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles('ADMIN')
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() body: UpdateCatpediaDto,
@@ -51,6 +59,8 @@ export class CatpediaController {
   }
 
   @Delete(':id')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles('ADMIN')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.catpediaService.remove(id);
   }
