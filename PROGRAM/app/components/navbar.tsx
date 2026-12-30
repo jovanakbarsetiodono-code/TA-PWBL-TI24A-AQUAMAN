@@ -53,7 +53,7 @@ export default function Navbar() {
             <Button
               type="submit"
               aria-label="Cari"
-              className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-8 h-11 shrink-0"
+              className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-8 h-11 shrink-0 cursor-pointer"
             >
               <Search className="w-5 h-5 stroke-[2.25]" />
             </Button>
@@ -71,7 +71,7 @@ export default function Navbar() {
             <Button
               type="button"
               onClick={() => router.push("/login")}
-              className="bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-4 sm:px-5 h-9 text-sm transition shrink-0"
+              className="bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-4 sm:px-5 h-9 text-sm transition shrink-0 cursor-pointer"
             >
               Login
             </Button>
@@ -92,7 +92,7 @@ export default function Navbar() {
           <Button
             type="submit"
             aria-label="Cari"
-            className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-4 h-10 shrink-0"
+            className="bg-orange-600 hover:bg-orange-700 text-white border-l border-black rounded-none rounded-r-full px-4 h-10 shrink-0 cursor-pointer"
           >
             <Search className="w-4 h-4 stroke-[2.25]" />
           </Button>
