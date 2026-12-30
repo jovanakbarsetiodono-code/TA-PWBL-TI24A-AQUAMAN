@@ -309,22 +309,100 @@ async function main() {
 
   const catpediaData = [
     {
-      title: 'Mengenal Kucing Persia: Karakter & Perawatan Bulu',
-      slug: 'mengenal-kucing-persia',
-      breed: 'Persia',
-      summary: 'Kucing ras berbulu panjang yang tenang dan cocok untuk dipelihara di dalam rumah.',
-      content:
-        'Kucing Persia memiliki bulu panjang yang membutuhkan penyisiran rutin setiap hari agar tidak kusut. Pastikan area mata juga dibersihkan secara berkala dan berikan makanan bergizi seimbang.',
-      image: '/image/catpedia/persia.jpg',
+      title: 'Cara Merawat Kucing agar Tetap Sehat',
+      slug: 'cara-merawat-kucing-agar-tetap-sehat',
+      category: 'Perawatan',
+      excerpt:
+        'Pelajari kebiasaan sederhana untuk menjaga kesehatan kucing, mulai dari hidrasi harian hingga kebersihan lingkungan.',
+      readTime: '3 menit baca',
+      content: [
+        'Kesehatan kucing sangat dipengaruhi oleh rutinitas harian yang konsisten. Pastikan mangkuk air minum selalu bersih dan diganti setiap hari agar kucing terbiasa minum cukup air.',
+        'Bersihkan litter box secara rutin dan sediakan ruang bermain yang aman. Lingkungan yang bersih membantu mencegah infeksi jamur, parasit, serta stres ringan.',
+        'Di rumah, hal yang paling sering kelewat biasanya justru soal kebiasaan kecil sehari-hari. Mangkuk air yang cuma ditambah tanpa dicuci bakal ninggalin lapisan licin di pinggirnya, dan banyak kucing otomatis jadi males minum gara-gara bau itu. Lebih aman kalau air diganti tiap pagi dan sore sambil dibilas sebentar pakai air mengalir. Kalau kucingmu termasuk susah minum, taruh dua mangkuk di lokasi berbeda yang jauh dari litter box karena kucing cenderung nggak suka makan atau minum terlalu dekat dengan tempat buang airnya.',
+        'Soal litter box juga nggak kalah ngaruh ke kenyamanan mereka. Kalau cuma dibersihkan dua hari sekali, bau amonia cepat naik dan bikin kucing nahan pipis atau malah buang air sembarangan di pojok kamar. Untuk yang pelihara lebih dari satu kucing, sediakan bak pasir tambahan supaya mereka nggak rebutan atau saling ngintip pas lagi di dalam. Biasanya setelah rutinitas air dan pasir ini beres, perubahan kecil seperti bau rumah yang lebih bersih dan kucing yang lebih santai langsung kerasa dalam beberapa hari.',
+        'Selain itu, sempatkan waktu sekitar 10 sampai 15 menit tiap hari buat ngajak main pakai pancingan atau mainan kejar-kejaran sederhana. Kucing rumahan yang seharian cuma tidur gampang bosan, berat badannya cepat naik, dan kadang jadi rewel pas malam. Rutinitas main yang singkat tapi rutin juga bikin kamu lebih gampang notice kalau suatu hari geraknya melambat atau mood-nya berubah.',
+      ],
+      image: null,
     },
     {
-      title: 'Kucing Anggora: Aktif, Cerdas, dan Ramah',
-      slug: 'kucing-anggora-aktif-dan-ramah',
-      breed: 'Anggora',
-      summary: 'Ras kucing elegan dengan energi tinggi yang senang bermain bersama pemiliknya.',
-      content:
-        'Kucing Anggora dikenal lincah dan cerdas. Sediakan mainan interaktif atau tiang garukan serta asupan protein yang cukup untuk menjaga vitalitasnya.',
-      image: '/image/catpedia/anggora.jpg',
+      title: 'Panduan Memilih Makanan Kucing',
+      slug: 'panduan-memilih-makanan-kucing',
+      category: 'Makanan',
+      excerpt:
+        'Kenali jenis makanan yang sesuai dengan kebutuhan nutrisi kucingmu, perbedaan dry food dan wet food.',
+      readTime: '4 menit baca',
+      content: [
+        'Kucing adalah karnivora obligat sehingga membutuhkan asupan protein hewani yang cukup. Periksa komposisi utama pada kemasan sebelum membeli.',
+        'Kombinasi dry food dan wet food sering dipakai untuk menjaga kesehatan gigi sekaligus membantu hidrasi harian. Sesuaikan porsi dengan usia dan berat badan kucing.',
+        'Kalau lagi mau ganti merek makanan atau naik dari varian kitten ke adult, jangan langsung diganti 100% dalam sehari. Campur dulu makanan lama dan baru dengan porsi bertahap selama kurang lebih satu minggu supaya lambung dan pencernaannya sempat beradaptasi. Banyak kasus kucing mendadak muntah atau pup lembek padahal makanannya cocok-cocok saja, cuma gara-gara perubahannya terlalu mendadak.',
+        'Saat baca bagian belakang kemasan, biasanya orang cuma fokus ke harga per kilo atau rasa yang ditulis besar di depan. Padahal urutan komposisi di baris paling atas jauh lebih penting: pastikan sumber protein hewani jelas (misalnya ayam, ikan, atau daging) dan bukan dominan tepung atau pengisi saja. Kalau kucingmu banyak makan dry food, selingi wet food sesekali buat ngebantu asupan cairan hariannya tetap terjaga.',
+        'Urusan camilan juga perlu dibatasi. Snack memang ampuh buat ngebujuk pas lagi potong kuku atau nyisir bulu, tapi kalau dikasih terlalu sering tanpa ngurangin porsi makan utama, kucing bakal gampang pilih-pilih makanan dan berat badannya pelan-pelan naik tanpa sadar. Tetap pakai takaran makan yang jelas dan usahakan jadwal makannya nggak lompat-lompat tiap hari.',
+      ],
+      image: null,
+    },
+    {
+      title: 'Tips Grooming Kucing di Rumah',
+      slug: 'tips-grooming-kucing-di-rumah',
+      category: 'Grooming',
+      excerpt:
+        'Tips menjaga bulu dan kebersihan kucing agar tetap nyaman tanpa stres, cara memotong kuku, dan mandi.',
+      readTime: '4 menit baca',
+      content: [
+        'Sisir bulu kucing secara berkala untuk mengangkat rambut rontok dan mengurangi risiko kusut. Lakukan saat kucing sedang santai.',
+        'Untuk memotong ujung kuku atau memandikan, gunakan alat khusus kucing dan air hangat. Beri jeda jika kucing mulai menunjukkan tanda gelisah.',
+        'Kendala paling umum saat grooming di rumah biasanya karena nunggu bulu sudah telanjur gimbal baru mulai disisir. Begitu ketarik sedikit, kucing langsung trauma dan besoknya kabur tiap lihat sisir. Lebih ringan kalau dibiasakan sebentar saja—cukup tiga sampai lima menit—pas kucing lagi ngantuk atau habis makan dan posisinya santai di dekatmu.',
+        'Pas mau potong kuku, nggak perlu memaksa selesai semua jari dalam satu waktu. Kalau kucing sudah mulai gelisah, ekornya kipas-kipas kencang, atau mulai ngeluarin suara geraman, berhenti dulu dan lanjut lagi beberapa jam kemudian. Pastikan yang dipotong cuma ujung putih beningnya saja dan jangan sampai kena bagian merah muda di dalamnya supaya nggak berdarah dan bikin dia kapok.',
+        'Kalau memang perlu dimandikan, siapkan semua perlengkapan sebelum kucing dibawa masuk kamar mandi: handuk kering, sampo khusus kucing, dan air hangat suam-suam kuku. Hindari menyiram area wajah secara langsung karena mereka paling nggak nyaman di bagian itu. Setelah selesai, keringkan sampai benar-benar tidak lembap terutama di sela jari dan lipatan telinga supaya nggak gampang jamuran.',
+      ],
+      image: null,
+    },
+    {
+      title: 'Mengenali Tanda Kucing Stres dan Solusinya',
+      slug: 'mengenali-tanda-kucing-stres-dan-solusinya',
+      category: 'Kesehatan',
+      excerpt:
+        'Pahami bahasa tubuh kucing saat cemas akibat perubahan lingkungan dan solusi menenangkannya.',
+      readTime: '3 menit baca',
+      content: [
+        'Tanda stres pada kucing bisa berupa bersembunyi lebih lama, nafsu makan turun, telinga mengarah ke belakang, atau menjilat satu area secara berlebihan.',
+        'Sediakan tempat persembunyian yang tenang, jaga jadwal makan tetap sama, dan hindari memaksa interaksi saat kucing belum siap.',
+        'Kucing punya naluri kuat buat nyembunyiin rasa sakitnya. Waktu manusia sudah lihat kucing jelas-jelas lemas, biasanya kondisinya sudah berjalan beberapa hari sebelumnya. Itu sebabnya perubahan kecil seperti tiba-tiba sering ngumpet di bawah kasur, porsi makan turun separuh dari biasanya, atau frekuensi pipis berubah perlu langsung diperhatikan walaupun dari luar kelihatan normal.',
+        'Ada baiknya kamu simpan catatan singkat di HP setiap kali muncul hal yang janggal: tanggal mulai nggak mau makan, bentuk pup atau muntahannya, dan apakah masih mau minum air. Detail sederhana kayak gitu kepakai banget pas lagi konsultasi ke dokter hewan karena mereka nggak perlu nebak-nebak durasi gejalanya dari nol.',
+        'Untuk vaksinasi dan obat cacing, usahakan tetap ngikutin jadwal yang disaranin klinik walaupun kucingmu murni di dalam rumah dan nggak pernah keluar. Virus atau telur parasit tetap bisa kebawa masuk lewat alas kaki, baju, atau paket yang datang dari luar. Kalau sampai muncul tanda darurat seperti napas terengah-engah, muntah berulang, atau seharian nggak bisa pipis, langsung bawa ke dokter hewan tanpa nunggu besok.',
+      ],
+      image: null,
+    },
+    {
+      title: 'Jadwal Vaksinasi Wajib untuk Kucing',
+      slug: 'jadwal-vaksinasi-wajib-untuk-kucing',
+      category: 'Kesehatan',
+      excerpt:
+        'Ketahui tahapan vaksin F3, F4, dan rabies sejak usia kitten agar kucing terlindungi dari virus berbahaya.',
+      readTime: '5 menit baca',
+      content: [
+        'Vaksinasi membantu membentuk kekebalan terhadap penyakit menular seperti panleukopenia, calicivirus, rhinotracheitis, dan rabies.',
+        'Konsultasikan jadwal booster tahunan dengan dokter hewan dan pastikan kucing dalam kondisi sehat serta bebas parasit sebelum divaksin.',
+        'Kucing punya naluri kuat buat nyembunyiin rasa sakitnya. Waktu manusia sudah lihat kucing jelas-jelas lemas, biasanya kondisinya sudah berjalan beberapa hari sebelumnya. Itu sebabnya perubahan kecil seperti tiba-tiba sering ngumpet di bawah kasur, porsi makan turun separuh dari biasanya, atau frekuensi pipis berubah perlu langsung diperhatikan walaupun dari luar kelihatan normal.',
+        'Ada baiknya kamu simpan catatan singkat di HP setiap kali muncul hal yang janggal: tanggal mulai nggak mau makan, bentuk pup atau muntahannya, dan apakah masih mau minum air. Detail sederhana kayak gitu kepakai banget pas lagi konsultasi ke dokter hewan karena mereka nggak perlu nebak-nebak durasi gejalanya dari nol.',
+        'Untuk vaksinasi dan obat cacing, usahakan tetap ngikutin jadwal yang disaranin klinik walaupun kucingmu murni di dalam rumah dan nggak pernah keluar. Virus atau telur parasit tetap bisa kebawa masuk lewat alas kaki, baju, atau paket yang datang dari luar. Kalau sampai muncul tanda darurat seperti napas terengah-engah, muntah berulang, atau seharian nggak bisa pipis, langsung bawa ke dokter hewan tanpa nunggu besok.',
+      ],
+      image: null,
+    },
+    {
+      title: 'Cara Mengatasi Hairball pada Kucing',
+      slug: 'cara-mengatasi-hairball-pada-kucing',
+      category: 'Perawatan',
+      excerpt:
+        'Langkah praktis mencegah penumpukan bola bulu di saluran pencernaan kucing rumahan.',
+      readTime: '3 menit baca',
+      content: [
+        'Hairball terbentuk saat kucing menelan bulu mati ketika grooming. Menyisir bulu lebih sering adalah langkah pencegahan paling efektif.',
+        'Pastikan asupan serat dan cairan cukup, lalu perhatikan bila kucing muntah berulang atau tampak lemas untuk segera diperiksa ke dokter hewan.',
+        'Di rumah, hal yang paling sering kelewat biasanya justru soal kebiasaan kecil sehari-hari. Mangkuk air yang cuma ditambah tanpa dicuci bakal ninggalin lapisan licin di pinggirnya, dan banyak kucing otomatis jadi males minum gara-gara bau itu. Lebih aman kalau air diganti tiap pagi dan sore sambil dibilas sebentar pakai air mengalir. Kalau kucingmu termasuk susah minum, taruh dua mangkuk di lokasi berbeda yang jauh dari litter box karena kucing cenderung nggak suka makan atau minum terlalu dekat dengan tempat buang airnya.',
+        'Soal litter box juga nggak kalah ngaruh ke kenyamanan mereka. Kalau cuma dibersihkan dua hari sekali, bau amonia cepat naik dan bikin kucing nahan pipis atau malah buang air sembarangan di pojok kamar. Untuk yang pelihara lebih dari satu kucing, sediakan bak pasir tambahan supaya mereka nggak rebutan atau saling ngintip pas lagi di dalam. Biasanya setelah rutinitas air dan pasir ini beres, perubahan kecil seperti bau rumah yang lebih bersih dan kucing yang lebih santai langsung kerasa dalam beberapa hari.',
+        'Selain itu, sempatkan waktu sekitar 10 sampai 15 menit tiap hari buat ngajak main pakai pancingan atau mainan kejar-kejaran sederhana. Kucing rumahan yang seharian cuma tidur gampang bosan, berat badannya cepat naik, dan kadang jadi rewel pas malam. Rutinitas main yang singkat tapi rutin juga bikin kamu lebih gampang notice kalau suatu hari geraknya melambat atau mood-nya berubah.',
+      ],
+      image: null,
     },
   ];
 
