@@ -2,9 +2,12 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  UnauthorizedException,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
+import { signJwt } from '../common/utils/jwt';
 import { PrismaService } from '../prisma/prisma.service';
+import type { LoginDto } from './dto/login.dto';
 import type { RegisterDto } from './dto/register.dto';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -70,6 +73,51 @@ export class AuthService {
     return {
       message: 'Registrasi berhasil',
       data: user,
+    };
+  }
+
+  async login(dto: LoginDto) {
+    const email =
+      typeof dto?.email === 'string' ? dto.email.trim().toLowerCase() : '';
+    if (!EMAIL_REGEX.test(email)) {
+      throw new BadRequestException('Format email tidak valid');
+    }
+
+    const password = typeof dto?.password === 'string' ? dto.password : '';
+    if (!password) {
+      throw new BadRequestException('Password wajib diisi');
+    }
+
+    const user = await this.prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!user) {
+      throw new UnauthorizedException('Email atau password salah');
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      throw new UnauthorizedException('Email atau password salah');
+    }
+
+    const accessToken = signJwt({
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    });
+
+    return {
+      message: 'Login berhasil',
+      accessToken,
+      data: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        address: user.address,
+        role: user.role,
+      },
     };
   }
 }
