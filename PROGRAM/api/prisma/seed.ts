@@ -462,8 +462,26 @@ async function main() {
     },
   });
 
+  const userPasswordHash = await bcrypt.hash('user123', 10);
+  await prisma.user.upsert({
+    where: { email: 'user@catcare.id' },
+    update: {
+      name: 'Pengguna CatCare',
+      password: userPasswordHash,
+      role: 'USER',
+    },
+    create: {
+      name: 'Pengguna CatCare',
+      email: 'user@catcare.id',
+      password: userPasswordHash,
+      phone: '081200000002',
+      address: 'Jl. Z.A. Pagar Alam, Bandar Lampung',
+      role: 'USER',
+    },
+  });
+
   console.log(
-    `Seed selesai: ${categoriesData.length} kategori, ${productsData.length} produk, ${catpediaData.length} artikel Catpedia, ${catCareData.length} tips Cat Care, 1 akun ADMIN.`,
+    `Seed selesai: ${categoriesData.length} kategori, ${productsData.length} produk, ${catpediaData.length} artikel Catpedia, ${catCareData.length} tips Cat Care, 1 akun ADMIN, 1 akun USER.`,
   );
 }
 
