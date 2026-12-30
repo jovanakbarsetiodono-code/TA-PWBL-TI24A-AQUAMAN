@@ -16,6 +16,21 @@ export interface FindCatpediaQuery {
   search?: string;
 }
 
+function normalizeParagraphs(input: string | string[]): string[] {
+  if (Array.isArray(input)) {
+    return input
+      .map((item) => (typeof item === 'string' ? item.trim() : ''))
+      .filter(Boolean);
+  }
+  if (typeof input === 'string') {
+    return input
+      .split(/\n+/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 @Injectable()
 export class CatpediaService {
   constructor(private readonly prisma: PrismaService) {}
@@ -25,15 +40,15 @@ export class CatpediaService {
 
     const breed = query.breed?.trim();
     if (breed) {
-      where.breed = { contains: breed, mode: 'insensitive' };
+      where.category = { contains: breed, mode: 'insensitive' };
     }
 
     const search = (query.q ?? query.search)?.trim();
     if (search) {
       where.OR = [
         { title: { contains: search, mode: 'insensitive' } },
-        { breed: { contains: search, mode: 'insensitive' } },
-        { summary: { contains: search, mode: 'insensitive' } },
+        { category: { contains: search, mode: 'insensitive' } },
+        { excerpt: { contains: search, mode: 'insensitive' } },
       ];
     }
 
@@ -74,15 +89,26 @@ export class CatpediaService {
       throw new BadRequestException('Judul artikel Catpedia wajib diisi');
     }
 
-    const summary = typeof dto?.summary === 'string' ? dto.summary.trim() : '';
-    if (!summary) {
-      throw new BadRequestException('Ringkasan artikel wajib diisi');
+    const excerptSource = dto?.excerpt ?? dto?.summary;
+    const excerpt = typeof excerptSource === 'string' ? excerptSource.trim() : '';
+    if (!excerpt) {
+      throw new BadRequestException('Ringkasan (excerpt) artikel wajib diisi');
     }
 
-    const content = typeof dto?.content === 'string' ? dto.content.trim() : '';
-    if (!content) {
+    const content = normalizeParagraphs(dto?.content);
+    if (content.length === 0) {
       throw new BadRequestException('Isi konten artikel wajib diisi');
     }
+
+    const category =
+      typeof dto?.category === 'string' && dto.category.trim()
+        ? dto.category.trim()
+        : 'Perawatan';
+
+    const readTime =
+      typeof dto?.readTime === 'string' && dto.readTime.trim()
+        ? dto.readTime.trim()
+        : '3 menit baca';
 
     const rawSlug =
       typeof dto?.slug === 'string' && dto.slug.trim() ? dto.slug : title;
@@ -103,11 +129,9 @@ export class CatpediaService {
       data: {
         title,
         slug,
-        breed:
-          typeof dto?.breed === 'string' && dto.breed.trim()
-            ? dto.breed.trim()
-            : null,
-        summary,
+        category,
+        excerpt,
+        readTime,
         content,
         image:
           typeof dto?.image === 'string' && dto.image.trim()
@@ -156,24 +180,34 @@ export class CatpediaService {
       updateData.slug = slug;
     }
 
-    if (dto?.breed !== undefined) {
-      updateData.breed =
-        typeof dto.breed === 'string' && dto.breed.trim()
-          ? dto.breed.trim()
-          : null;
+    if (dto?.category !== undefined) {
+      const category = typeof dto.category === 'string' ? dto.category.trim() : '';
+      if (!category) {
+        throw new BadRequestException('Kategori artikel tidak boleh kosong');
+      }
+      updateData.category = category;
     }
 
-    if (dto?.summary !== undefined) {
-      const summary = typeof dto.summary === 'string' ? dto.summary.trim() : '';
-      if (!summary) {
-        throw new BadRequestException('Ringkasan artikel tidak boleh kosong');
+    const excerptSource = dto?.excerpt !== undefined ? dto.excerpt : dto?.summary;
+    if (excerptSource !== undefined) {
+      const excerpt = typeof excerptSource === 'string' ? excerptSource.trim() : '';
+      if (!excerpt) {
+        throw new BadRequestException('Ringkasan (excerpt) artikel tidak boleh kosong');
       }
-      updateData.summary = summary;
+      updateData.excerpt = excerpt;
+    }
+
+    if (dto?.readTime !== undefined) {
+      const readTime = typeof dto.readTime === 'string' ? dto.readTime.trim() : '';
+      if (!readTime) {
+        throw new BadRequestException('Waktu baca (readTime) tidak boleh kosong');
+      }
+      updateData.readTime = readTime;
     }
 
     if (dto?.content !== undefined) {
-      const content = typeof dto.content === 'string' ? dto.content.trim() : '';
-      if (!content) {
+      const content = normalizeParagraphs(dto.content);
+      if (content.length === 0) {
         throw new BadRequestException('Isi konten artikel tidak boleh kosong');
       }
       updateData.content = content;

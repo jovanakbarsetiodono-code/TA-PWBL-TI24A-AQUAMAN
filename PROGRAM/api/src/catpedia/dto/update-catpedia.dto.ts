@@ -1,9 +1,11 @@
 export interface UpdateCatpediaDto {
   title?: string;
   slug?: string;
-  breed?: string | null;
+  category?: string;
+  excerpt?: string;
   summary?: string;
-  content?: string;
+  readTime?: string;
+  content?: string | string[];
   image?: string | null;
   isPublished?: boolean;
 }

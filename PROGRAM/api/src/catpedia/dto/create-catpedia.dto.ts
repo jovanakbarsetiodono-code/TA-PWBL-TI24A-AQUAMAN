@@ -1,9 +1,11 @@
 export interface CreateCatpediaDto {
   title: string;
   slug?: string;
-  breed?: string | null;
-  summary: string;
-  content: string;
+  category?: string;
+  excerpt?: string;
+  summary?: string;
+  readTime?: string;
+  content: string | string[];
   image?: string | null;
   isPublished?: boolean;
 }

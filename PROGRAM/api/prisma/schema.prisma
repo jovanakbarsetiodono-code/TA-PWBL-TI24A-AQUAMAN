@@ -119,9 +119,10 @@ model CatpediaArticle {
   id          Int      @id @default(autoincrement())
   title       String
   slug        String   @unique
-  breed       String?
-  summary     String
-  content     String
+  category    String   @default("Perawatan")
+  excerpt     String
+  readTime    String   @default("3 menit baca")
+  content     String[]
   image       String?
   isPublished Boolean  @default(true)
   createdAt   DateTime @default(now())
