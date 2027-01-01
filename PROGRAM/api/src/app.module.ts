@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
+import { CartModule } from './cart/cart.module';
 import { CatCareModule } from './cat-care/cat-care.module';
 import { CategoriesModule } from './categories/categories.module';
 import { CatpediaModule } from './catpedia/catpedia.module';
@@ -18,6 +19,7 @@ import { ProductsModule } from './products/products.module';
     CatpediaModule,
     CatCareModule,
     MyCatModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [AppService],
