@@ -1,0 +1,138 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import type { AddToCartDto } from './dto/add-to-cart.dto';
+
+@Injectable()
+export class CartService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async getCart(userId: number) {
+    const items = await this.prisma.cartItem.findMany({
+      where: { userId },
+      orderBy: { id: 'asc' },
+      include: {
+        product: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            price: true,
+            stock: true,
+            image: true,
+            isActive: true,
+            category: {
+              select: {
+                id: true,
+                name: true,
+                slug: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const data = items.map((item) => ({
+      id: item.id,
+      productId: item.productId,
+      quantity: item.quantity,
+      subtotal: item.product.price * item.quantity,
+      product: item.product,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+    }));
+
+    const totalItems = data.reduce((sum, item) => sum + item.quantity, 0);
+    const totalAmount = data.reduce((sum, item) => sum + item.subtotal, 0);
+
+    return {
+      message: 'Keranjang belanja berhasil diambil',
+      totalItems,
+      totalAmount,
+      data,
+    };
+  }
+
+  async addItem(userId: number, dto: AddToCartDto) {
+    const productId =
+      typeof dto?.productId === 'string'
+        ? dto.productId.trim().toUpperCase()
+        : '';
+    if (!productId) {
+      throw new BadRequestException('productId wajib diisi');
+    }
+
+    const quantity = dto?.quantity !== undefined ? Number(dto.quantity) : 1;
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      throw new BadRequestException('quantity wajib bilangan bulat minimal 1');
+    }
+
+    const product = await this.prisma.product.findUnique({
+      where: { id: productId },
+      select: { id: true, name: true, price: true, stock: true, isActive: true },
+    });
+
+    if (!product || !product.isActive) {
+      throw new NotFoundException(`Produk ${productId} tidak ditemukan atau nonaktif`);
+    }
+
+    const existing = await this.prisma.cartItem.findUnique({
+      where: {
+        userId_productId: { userId, productId },
+      },
+    });
+
+    const newQuantity = existing ? existing.quantity + quantity : quantity;
+    if (newQuantity > product.stock) {
+      throw new BadRequestException(
+        `Stok produk ${product.name} tidak mencukupi (tersisa ${product.stock})`,
+      );
+    }
+
+    const saved = existing
+      ? await this.prisma.cartItem.update({
+          where: { id: existing.id },
+          data: { quantity: newQuantity },
+          include: {
+            product: {
+              select: {
+                id: true,
+                name: true,
+                price: true,
+                stock: true,
+                image: true,
+              },
+            },
+          },
+        })
+      : await this.prisma.cartItem.create({
+          data: { userId, productId, quantity: newQuantity },
+          include: {
+            product: {
+              select: {
+                id: true,
+                name: true,
+                price: true,
+                stock: true,
+                image: true,
+              },
+            },
+          },
+        });
+
+    return {
+      message: 'Produk berhasil ditambahkan ke keranjang',
+      data: {
+        id: saved.id,
+        productId: saved.productId,
+        quantity: saved.quantity,
+        subtotal: saved.product.price * saved.quantity,
+        product: saved.product,
+      },
+    };
+  }
+}
