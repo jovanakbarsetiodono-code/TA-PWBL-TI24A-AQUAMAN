@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Patch,
@@ -35,5 +36,18 @@ export class CartController {
     @Body() body: UpdateCartItemDto,
   ) {
     return this.cartService.updateItemQuantity(req.user!.sub, productId, body);
+  }
+
+  @Delete(':productId')
+  removeItem(
+    @Req() req: AuthenticatedRequest,
+    @Param('productId') productId: string,
+  ) {
+    return this.cartService.removeItem(req.user!.sub, productId);
+  }
+
+  @Delete()
+  clearCart(@Req() req: AuthenticatedRequest) {
+    return this.cartService.clearCart(req.user!.sub);
   }
 }
