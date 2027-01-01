@@ -1,7 +1,17 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { type AuthenticatedRequest, AuthGuard } from '../auth/guards/auth.guard';
 import { CartService } from './cart.service';
 import type { AddToCartDto } from './dto/add-to-cart.dto';
+import type { UpdateCartItemDto } from './dto/update-cart-item.dto';
 
 @Controller('cart')
 @UseGuards(AuthGuard)
@@ -16,5 +26,14 @@ export class CartController {
   @Post()
   addItem(@Req() req: AuthenticatedRequest, @Body() body: AddToCartDto) {
     return this.cartService.addItem(req.user!.sub, body);
+  }
+
+  @Patch(':productId')
+  updateItemQuantity(
+    @Req() req: AuthenticatedRequest,
+    @Param('productId') productId: string,
+    @Body() body: UpdateCartItemDto,
+  ) {
+    return this.cartService.updateItemQuantity(req.user!.sub, productId, body);
   }
 }
