@@ -211,4 +211,36 @@ export class CartService {
       },
     };
   }
+
+  async removeItem(userId: number, rawProductId: string) {
+    const productId = rawProductId.trim().toUpperCase();
+    const existing = await this.prisma.cartItem.findUnique({
+      where: {
+        userId_productId: { userId, productId },
+      },
+      select: { id: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException(`Produk ${productId} tidak ada di keranjang`);
+    }
+
+    await this.prisma.cartItem.delete({ where: { id: existing.id } });
+
+    return {
+      message: 'Produk berhasil dihapus dari keranjang',
+      data: { productId },
+    };
+  }
+
+  async clearCart(userId: number) {
+    const result = await this.prisma.cartItem.deleteMany({
+      where: { userId },
+    });
+
+    return {
+      message: 'Keranjang belanja berhasil dikosongkan',
+      deletedCount: result.count,
+    };
+  }
 }
