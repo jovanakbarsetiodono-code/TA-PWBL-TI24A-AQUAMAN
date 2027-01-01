@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { AddToCartDto } from './dto/add-to-cart.dto';
+import type { UpdateCartItemDto } from './dto/update-cart-item.dto';
 
 @Injectable()
 export class CartService {
@@ -132,6 +133,81 @@ export class CartService {
         quantity: saved.quantity,
         subtotal: saved.product.price * saved.quantity,
         product: saved.product,
+      },
+    };
+  }
+
+  async updateItemQuantity(
+    userId: number,
+    rawProductId: string,
+    dto: UpdateCartItemDto,
+  ) {
+    const productId = rawProductId.trim().toUpperCase();
+    const quantity = Number(dto?.quantity);
+
+    if (!Number.isInteger(quantity) || quantity < 0) {
+      throw new BadRequestException('quantity wajib bilangan bulat minimal 0');
+    }
+
+    const existing = await this.prisma.cartItem.findUnique({
+      where: {
+        userId_productId: { userId, productId },
+      },
+      include: {
+        product: {
+          select: {
+            id: true,
+            name: true,
+            price: true,
+            stock: true,
+            image: true,
+          },
+        },
+      },
+    });
+
+    if (!existing) {
+      throw new NotFoundException(`Produk ${productId} tidak ada di keranjang`);
+    }
+
+    if (quantity === 0) {
+      await this.prisma.cartItem.delete({ where: { id: existing.id } });
+      return {
+        message: 'Produk dihapus dari keranjang',
+        data: { productId, quantity: 0 },
+      };
+    }
+
+    if (quantity > existing.product.stock) {
+      throw new BadRequestException(
+        `Stok produk ${existing.product.name} tidak mencukupi (tersisa ${existing.product.stock})`,
+      );
+    }
+
+    const updated = await this.prisma.cartItem.update({
+      where: { id: existing.id },
+      data: { quantity },
+      include: {
+        product: {
+          select: {
+            id: true,
+            name: true,
+            price: true,
+            stock: true,
+            image: true,
+          },
+        },
+      },
+    });
+
+    return {
+      message: 'Jumlah produk di keranjang berhasil diperbarui',
+      data: {
+        id: updated.id,
+        productId: updated.productId,
+        quantity: updated.quantity,
+        subtotal: updated.product.price * updated.quantity,
+        product: updated.product,
       },
     };
   }
