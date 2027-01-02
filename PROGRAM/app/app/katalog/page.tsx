@@ -1,26 +1,54 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import useSWR from "swr";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
+import { fetcher } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 
-const KATEGORI_LIST = [
-  { slug: "semua", label: "Semua Produk" },
-  { slug: "makanan-kucing", label: "Makanan" },
-  { slug: "vitamin-suplemen", label: "Vitamin" },
-  { slug: "pasir-kucing", label: "Pasir" },
-  { slug: "obat", label: "Obat" },
-  { slug: "aksesori", label: "Aksesori" },
+interface ApiCategory {
+  id: number | string;
+  name: string;
+  slug: string;
+  image?: string | null;
+}
+
+interface ApiListResponse<T> {
+  message?: string;
+  data: T[];
+}
+
+const FALLBACK_KATEGORI: ApiCategory[] = [
+  { id: "semua", slug: "semua", name: "Semua Produk" },
+  { id: "makanan", slug: "makanan-kucing", name: "Makanan" },
+  { id: "vitamin", slug: "vitamin-suplemen", name: "Vitamin" },
+  { id: "pasir", slug: "pasir-kucing", name: "Pasir" },
+  { id: "obat", slug: "obat", name: "Obat" },
+  { id: "aksesori", slug: "aksesori", name: "Aksesori" },
 ];
 
 function KatalogContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeKategori = searchParams.get("kategori") || "semua";
-  const searchQuery = searchParams.get("q") || "";
+  const searchQuery = searchParams.get("q")?.trim() || "";
+
+  const { data: kategoriRes } = useSWR<ApiListResponse<ApiCategory>>(
+    "/categories",
+    fetcher,
+  );
+
+  const kategoriList = useMemo(() => {
+    const apiCategories = kategoriRes?.data ?? [];
+    if (apiCategories.length === 0) return FALLBACK_KATEGORI;
+    const hasSemua = apiCategories.some((c) => c.slug === "semua");
+    return hasSemua
+      ? apiCategories
+      : [{ id: "semua", slug: "semua", name: "Semua Produk" }, ...apiCategories];
+  }, [kategoriRes]);
 
   const handleSelectKategori = (slug: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -36,6 +64,9 @@ function KatalogContent() {
       scroll: false,
     });
   };
+
+  const activeLabel =
+    kategoriList.find((k) => k.slug === activeKategori)?.name || activeKategori;
 
   return (
     <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 flex-1">
@@ -55,14 +86,14 @@ function KatalogContent() {
         </h1>
         <p className="mt-1.5 text-sm text-gray-500 max-w-2xl leading-relaxed">
           {activeKategori !== "semua"
-            ? `Menampilkan kategori: ${activeKategori}.`
+            ? `Menampilkan kategori: ${activeLabel}.`
             : "Pakan harian, vitamin, pasir kucing, obat, dan aksesori pilihan untuk Si Cat."}
         </p>
       </div>
 
       {/* Bar Kategori Produk (selaras Catpedia) */}
       <div className="mt-5 rounded-2xl border border-gray-200/90 bg-white px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
-        {KATEGORI_LIST.map((kat) => {
+        {kategoriList.map((kat) => {
           const isActive = activeKategori === kat.slug;
           return (
             <Button
@@ -76,7 +107,7 @@ function KatalogContent() {
                   : "shrink-0 h-10 rounded-xl bg-transparent text-gray-700 hover:bg-orange-50 hover:text-orange-600 focus-visible:ring-0 font-medium text-sm px-4 cursor-pointer"
               }
             >
-              {kat.label}
+              {kat.name}
             </Button>
           );
         })}
