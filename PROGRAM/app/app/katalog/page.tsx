@@ -250,7 +250,7 @@ function KatalogContent() {
               className={
                 isActive
                   ? "shrink-0 h-10 rounded-xl bg-orange-500 text-white hover:bg-orange-600 hover:text-white focus-visible:ring-0 font-semibold text-sm px-4 cursor-pointer"
-                  : "shrink-0 h-10 rounded-xl bg-transparent text-gray-700 hover:bg-orange-50 hover:text-orange-600 focus-visible:ring-0 font-medium text-sm px-4 cursor-pointer"
+                  : "shrink-0 h-10 rounded-xl bg-transparent text-gray-700 hover:bg-gray-100 hover:text-[#292D35] focus-visible:ring-0 font-medium text-sm px-4 cursor-pointer"
               }
             >
               {kat.name}
@@ -314,7 +314,7 @@ function KatalogContent() {
 
 export default function KatalogPage() {
   return (
-    <main className="min-h-screen bg-white flex flex-col font-sans">
+    <main className="min-h-screen bg-gray-100/80 flex flex-col font-sans">
       <Navbar />
       <Suspense
         fallback={
