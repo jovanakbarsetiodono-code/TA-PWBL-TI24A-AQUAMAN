@@ -2,10 +2,15 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
 
 function KatalogContent() {
+  const searchParams = useSearchParams();
+  const activeKategori = searchParams.get("kategori") || "semua";
+  const searchQuery = searchParams.get("q") || "";
+
   return (
     <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 flex-1">
       {/* Breadcrumb ala e-commerce */}
@@ -20,10 +25,12 @@ function KatalogContent() {
       {/* Header katalog ringkas & tegas */}
       <div className="border-b border-gray-200 pb-5 sm:pb-6">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#292D35]">
-          Katalog Produk
+          {searchQuery ? `Hasil untuk "${searchQuery}"` : "Katalog Produk"}
         </h1>
         <p className="mt-1.5 text-sm text-gray-500 max-w-2xl leading-relaxed">
-          Pakan harian, vitamin, pasir kucing, dan perlengkapan perawatan pilihan untuk Si Cat.
+          {activeKategori !== "semua"
+            ? `Menampilkan kategori: ${activeKategori}.`
+            : "Pakan harian, vitamin, pasir kucing, dan perlengkapan perawatan pilihan untuk Si Cat."}
         </p>
       </div>
     </section>
