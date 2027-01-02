@@ -1,3 +1,3 @@
 export default function KatalogPage() {
-  return null;
+  return <main />;
 }
