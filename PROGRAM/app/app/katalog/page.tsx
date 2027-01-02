@@ -4,10 +4,13 @@ import { Suspense, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import useSWR from "swr";
+import { Star } from "lucide-react";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
 import { fetcher } from "@/lib/api";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 interface ApiCategory {
   id: number | string;
@@ -58,6 +61,89 @@ function formatRupiah(value: number) {
     .replace(/\s/g, "");
 }
 
+function formatTerjual(sold: number) {
+  if (sold >= 1000) {
+    return `${(sold / 1000).toFixed(1).replace(".", ",")} rb`;
+  }
+  return String(sold);
+}
+
+function resolveImage(path?: string | null) {
+  if (!path) return "/banner.catcare.png";
+  if (path.startsWith("http")) return path;
+  if (path.startsWith("/product/")) {
+    return path.replace("/product/", "/image/");
+  }
+  return path;
+}
+
+function ProductCard({ item }: { item: ApiProduct }) {
+  return (
+    <Card className="flex h-full flex-col gap-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-white py-0 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <div className="relative block h-40 sm:h-48 lg:h-52 w-full overflow-hidden bg-white">
+        <img
+          src={resolveImage(item.image)}
+          alt={item.name}
+          className="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
+        />
+        {item.badge && (
+          <Badge className="absolute left-3 top-3 rounded-full bg-orange-500 hover:bg-orange-500 px-3 py-0.5 text-xs font-semibold text-white shadow-sm">
+            {item.badge}
+          </Badge>
+        )}
+      </div>
+
+      <CardContent className="flex flex-1 flex-col p-3.5 sm:p-4 pb-1.5">
+        <h3 className="line-clamp-2 text-sm sm:text-base font-bold text-gray-900 leading-snug min-h-[2.4rem] sm:min-h-[2.75rem]">
+          {item.name}
+        </h3>
+
+        <p className="mt-2 text-base sm:text-lg font-bold text-orange-500">
+          {formatRupiah(item.price)}
+        </p>
+
+        <div className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
+          <span className="inline-flex items-center gap-1 font-semibold text-amber-500">
+            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            {item.rating}
+          </span>
+          <span>-</span>
+          <span className="truncate">{formatTerjual(item.sold)} terjual</span>
+        </div>
+
+        <p className="mt-1 text-xs font-medium text-emerald-600">
+          {item.stock > 0 ? `✓ Stok tersedia (${item.stock})` : "Stok habis"}
+        </p>
+      </CardContent>
+
+      <CardFooter className="p-3.5 sm:p-4 pt-2 mt-auto">
+        <Link href="/keranjang" className="block w-full cursor-pointer">
+          <Button
+            type="button"
+            disabled={item.stock <= 0}
+            className="w-full cursor-pointer rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold h-10 sm:h-11 text-sm"
+          >
+            + Keranjang
+          </Button>
+        </Link>
+      </CardFooter>
+    </Card>
+  );
+}
+
+function ProductGridSkeleton() {
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+      {Array.from({ length: 8 }).map((_, idx) => (
+        <div
+          key={idx}
+          className="h-[320px] rounded-2xl border border-gray-200/80 bg-gray-100/70 animate-pulse"
+        />
+      ))}
+    </div>
+  );
+}
+
 function KatalogContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -90,10 +176,12 @@ function KatalogContent() {
     return qs ? `/products?${qs}` : "/products";
   }, [activeKategori, searchQuery]);
 
-  const { data: produkRes, isLoading } = useSWR<ApiListResponse<ApiProduct>>(
-    productsUrl,
-    fetcher,
-  );
+  const {
+    data: produkRes,
+    isLoading,
+    error,
+    mutate,
+  } = useSWR<ApiListResponse<ApiProduct>>(productsUrl, fetcher);
 
   const filteredProducts = useMemo(() => {
     const items = produkRes?.data ?? [];
@@ -176,30 +264,50 @@ function KatalogContent() {
         <h2 className="text-base sm:text-lg font-bold text-[#292D35]">
           {activeKategori === "semua" ? "Semua Produk" : activeLabel}
         </h2>
-        {!isLoading && (
+        {!isLoading && !error && (
           <span className="text-xs sm:text-sm text-gray-500">
             {filteredProducts.length} Produk
           </span>
         )}
       </div>
 
-      {/* Daftar produk sementara (sebelum UI ProductCard di 2.4b-2) */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-        {filteredProducts.map((item) => (
-          <div
-            key={item.id}
-            className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm"
+      {/* Daftar produk */}
+      {isLoading ? (
+        <ProductGridSkeleton />
+      ) : error ? (
+        <div className="rounded-2xl border border-red-200 bg-red-50/50 p-6 text-center">
+          <p className="text-sm font-medium text-red-600">
+            Gagal memuat data produk dari API.
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => mutate()}
+            className="mt-3 rounded-xl cursor-pointer"
           >
-            <h3 className="text-sm font-bold text-gray-900 line-clamp-2">
-              {item.name}
-            </h3>
-            <p className="mt-1.5 text-sm font-bold text-orange-500">
-              {formatRupiah(item.price)}
-            </p>
-            <p className="mt-1 text-xs text-gray-500">Stok: {item.stock}</p>
-          </div>
-        ))}
-      </div>
+            Coba Lagi
+          </Button>
+        </div>
+      ) : filteredProducts.length === 0 ? (
+        <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-8 text-center">
+          <p className="text-sm text-gray-600">
+            Belum ada produk yang cocok dengan filter saat ini.
+          </p>
+          <Button
+            type="button"
+            onClick={() => handleSelectKategori("semua")}
+            className="mt-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white cursor-pointer"
+          >
+            Reset Filter
+          </Button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+          {filteredProducts.map((item) => (
+            <ProductCard key={item.id} item={item} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
