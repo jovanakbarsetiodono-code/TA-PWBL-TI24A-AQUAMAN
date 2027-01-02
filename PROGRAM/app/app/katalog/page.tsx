@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
 import { Button } from "@/components/ui/button";
@@ -17,9 +17,25 @@ const KATEGORI_LIST = [
 ];
 
 function KatalogContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const activeKategori = searchParams.get("kategori") || "semua";
   const searchQuery = searchParams.get("q") || "";
+
+  const handleSelectKategori = (slug: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (slug === "semua") {
+      params.delete("kategori");
+    } else {
+      params.set("kategori", slug);
+    }
+
+    const queryString = params.toString();
+    router.push(queryString ? `/katalog?${queryString}` : "/katalog", {
+      scroll: false,
+    });
+  };
 
   return (
     <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 flex-1">
@@ -53,10 +69,11 @@ function KatalogContent() {
               key={kat.slug}
               type="button"
               variant="ghost"
+              onClick={() => handleSelectKategori(kat.slug)}
               className={
                 isActive
-                  ? "shrink-0 h-10 rounded-xl bg-orange-500 text-white hover:bg-orange-600 hover:text-white focus-visible:ring-0 font-semibold text-sm px-4"
-                  : "shrink-0 h-10 rounded-xl bg-transparent text-gray-700 hover:bg-orange-50 hover:text-orange-600 focus-visible:ring-0 font-medium text-sm px-4"
+                  ? "shrink-0 h-10 rounded-xl bg-orange-500 text-white hover:bg-orange-600 hover:text-white focus-visible:ring-0 font-semibold text-sm px-4 cursor-pointer"
+                  : "shrink-0 h-10 rounded-xl bg-transparent text-gray-700 hover:bg-orange-50 hover:text-orange-600 focus-visible:ring-0 font-medium text-sm px-4 cursor-pointer"
               }
             >
               {kat.label}
