@@ -5,6 +5,8 @@ export interface UpdateProductDto {
   price?: number;
   oldPrice?: number | null;
   stock?: number;
+  sold?: number;
+  rating?: number;
   image?: string | null;
   badge?: string | null;
   isActive?: boolean;

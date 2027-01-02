@@ -294,6 +294,22 @@ export class ProductsService {
       updateData.stock = stock;
     }
 
+    if (dto?.sold !== undefined) {
+      const sold = Number(dto.sold);
+      if (!Number.isInteger(sold) || sold < 0) {
+        throw new BadRequestException('Jumlah terjual wajib bilangan bulat minimal 0');
+      }
+      updateData.sold = sold;
+    }
+
+    if (dto?.rating !== undefined) {
+      const rating = Number(dto.rating);
+      if (!Number.isFinite(rating) || rating < 0 || rating > 5) {
+        throw new BadRequestException('Rating produk wajib angka antara 0 sampai 5');
+      }
+      updateData.rating = Number(rating.toFixed(1));
+    }
+
     if (dto?.image !== undefined) {
       updateData.image =
         typeof dto.image === 'string' && dto.image.trim()
