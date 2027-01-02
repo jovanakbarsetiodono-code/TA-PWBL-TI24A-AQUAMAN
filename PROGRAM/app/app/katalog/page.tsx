@@ -16,6 +16,24 @@ interface ApiCategory {
   image?: string | null;
 }
 
+interface ApiProduct {
+  id: string | number;
+  name: string;
+  slug: string;
+  price: number;
+  oldPrice?: number | null;
+  stock: number;
+  sold: number;
+  rating: number;
+  image?: string | null;
+  badge?: string | null;
+  categorySlug?: string | null;
+  category?: {
+    slug?: string | null;
+    name?: string | null;
+  } | null;
+}
+
 interface ApiListResponse<T> {
   message?: string;
   data: T[];
@@ -29,6 +47,16 @@ const FALLBACK_KATEGORI: ApiCategory[] = [
   { id: "obat", slug: "obat", name: "Obat" },
   { id: "aksesori", slug: "aksesori", name: "Aksesori" },
 ];
+
+function formatRupiah(value: number) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  })
+    .format(value)
+    .replace(/\s/g, "");
+}
 
 function KatalogContent() {
   const router = useRouter();
@@ -49,6 +77,36 @@ function KatalogContent() {
       ? apiCategories
       : [{ id: "semua", slug: "semua", name: "Semua Produk" }, ...apiCategories];
   }, [kategoriRes]);
+
+  const productsUrl = useMemo(() => {
+    const params = new URLSearchParams();
+    if (activeKategori !== "semua") {
+      params.set("kategori", activeKategori);
+    }
+    if (searchQuery) {
+      params.set("q", searchQuery);
+    }
+    const qs = params.toString();
+    return qs ? `/products?${qs}` : "/products";
+  }, [activeKategori, searchQuery]);
+
+  const { data: produkRes, isLoading } = useSWR<ApiListResponse<ApiProduct>>(
+    productsUrl,
+    fetcher,
+  );
+
+  const filteredProducts = useMemo(() => {
+    const items = produkRes?.data ?? [];
+    return items.filter((item) => {
+      const itemSlug = item.categorySlug || item.category?.slug || "";
+      const matchKategori =
+        activeKategori === "semua" || !itemSlug || itemSlug === activeKategori;
+      const matchQuery =
+        !searchQuery ||
+        item.name.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchKategori && matchQuery;
+    });
+  }, [produkRes, activeKategori, searchQuery]);
 
   const handleSelectKategori = (slug: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -111,6 +169,36 @@ function KatalogContent() {
             </Button>
           );
         })}
+      </div>
+
+      {/* Info jumlah produk */}
+      <div className="mt-6 mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-base sm:text-lg font-bold text-[#292D35]">
+          {activeKategori === "semua" ? "Semua Produk" : activeLabel}
+        </h2>
+        {!isLoading && (
+          <span className="text-xs sm:text-sm text-gray-500">
+            {filteredProducts.length} Produk
+          </span>
+        )}
+      </div>
+
+      {/* Daftar produk sementara (sebelum UI ProductCard di 2.4b-2) */}
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+        {filteredProducts.map((item) => (
+          <div
+            key={item.id}
+            className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm"
+          >
+            <h3 className="text-sm font-bold text-gray-900 line-clamp-2">
+              {item.name}
+            </h3>
+            <p className="mt-1.5 text-sm font-bold text-orange-500">
+              {formatRupiah(item.price)}
+            </p>
+            <p className="mt-1 text-xs text-gray-500">Stok: {item.stock}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
