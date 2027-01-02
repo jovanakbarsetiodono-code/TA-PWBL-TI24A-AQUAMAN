@@ -5,6 +5,16 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/navbar";
 import FooterMinimal from "@/components/footer-minimal";
+import { Button } from "@/components/ui/button";
+
+const KATEGORI_LIST = [
+  { slug: "semua", label: "Semua Produk" },
+  { slug: "makanan-kucing", label: "Makanan" },
+  { slug: "vitamin-suplemen", label: "Vitamin" },
+  { slug: "pasir-kucing", label: "Pasir" },
+  { slug: "obat", label: "Obat" },
+  { slug: "aksesori", label: "Aksesori" },
+];
 
 function KatalogContent() {
   const searchParams = useSearchParams();
@@ -14,7 +24,7 @@ function KatalogContent() {
   return (
     <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 flex-1">
       {/* Breadcrumb ala e-commerce */}
-      <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-3 sm:mb-4">
+      <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-3">
         <Link href="/beranda" className="hover:text-[#292D35] transition-colors">
           Beranda
         </Link>
@@ -23,15 +33,36 @@ function KatalogContent() {
       </nav>
 
       {/* Header katalog ringkas & tegas */}
-      <div className="border-b border-gray-200 pb-5 sm:pb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#292D35]">
+      <div className="border-b border-gray-200 pb-5">
+        <h1 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#292D35] leading-tight">
           {searchQuery ? `Hasil untuk "${searchQuery}"` : "Katalog Produk"}
         </h1>
         <p className="mt-1.5 text-sm text-gray-500 max-w-2xl leading-relaxed">
           {activeKategori !== "semua"
             ? `Menampilkan kategori: ${activeKategori}.`
-            : "Pakan harian, vitamin, pasir kucing, dan perlengkapan perawatan pilihan untuk Si Cat."}
+            : "Pakan harian, vitamin, pasir kucing, obat, dan aksesori pilihan untuk Si Cat."}
         </p>
+      </div>
+
+      {/* Bar Kategori Produk (selaras Catpedia) */}
+      <div className="mt-5 rounded-2xl border border-gray-200/90 bg-white px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+        {KATEGORI_LIST.map((kat) => {
+          const isActive = activeKategori === kat.slug;
+          return (
+            <Button
+              key={kat.slug}
+              type="button"
+              variant="ghost"
+              className={
+                isActive
+                  ? "shrink-0 h-10 rounded-xl bg-orange-500 text-white hover:bg-orange-600 hover:text-white focus-visible:ring-0 font-semibold text-sm px-4"
+                  : "shrink-0 h-10 rounded-xl bg-transparent text-gray-700 hover:bg-orange-50 hover:text-orange-600 focus-visible:ring-0 font-medium text-sm px-4"
+              }
+            >
+              {kat.label}
+            </Button>
+          );
+        })}
       </div>
     </section>
   );
