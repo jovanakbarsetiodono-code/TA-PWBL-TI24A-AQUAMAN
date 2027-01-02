@@ -23,6 +23,7 @@ export class ProductsController {
   @Get()
   findAll(
     @Query('category') category?: string,
+    @Query('kategori') kategori?: string,
     @Query('q') q?: string,
     @Query('search') search?: string,
     @Query('sort') sort?: string,
@@ -31,6 +32,7 @@ export class ProductsController {
   ) {
     return this.productsService.findAll({
       category,
+      kategori,
       q,
       search,
       sort,

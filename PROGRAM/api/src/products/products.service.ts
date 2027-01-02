@@ -15,6 +15,7 @@ const PRODUCT_ID_REGEX = /^[A-Z]{2}[0-9]{2}[A-Z]$/;
 
 export interface FindProductsQuery {
   category?: string;
+  kategori?: string;
   q?: string;
   search?: string;
   sort?: string;
@@ -45,8 +46,8 @@ export class ProductsService {
       where.isActive = true;
     }
 
-    const categoryFilter = query.category?.trim();
-    if (categoryFilter) {
+    const categoryFilter = (query.category ?? query.kategori)?.trim();
+    if (categoryFilter && categoryFilter.toLowerCase() !== 'semua') {
       const numericId = Number(categoryFilter);
       if (Number.isInteger(numericId) && numericId > 0) {
         where.categoryId = numericId;
